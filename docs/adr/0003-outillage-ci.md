@@ -2,10 +2,10 @@
 
 - Ticket : SIG-004
 - Date : 2026-12-30
-- Statut : proposé, runs CI verts et protection de branche active ; validation humaine en attente
+- Statut : accepté le 2026-12-30, validation humaine explicite pour SIG-004
 - Références internes : `docs/kit/10_Securite.md` (SEC-120, ST15), `docs/kit/12_Tests.md` (§ 10)
 
-## Décision proposée
+## Décision
 
 GitHub Actions exécute quatre jobs indépendants sur pull request vers `main` et push sur `main`. Le build Maven utilise Java 21 ; le build Angular utilise Node 24.24.0 et `npm ci`. Trivy scanne séparément les secrets et les dépendances Maven/npm avec un échec bloquant. Les deux jobs Trivy exécutent Maven avant le scan pour remplir leur cache de POM : le premier run a échoué sur une limitation HTTP 429 de Maven Central pendant la résolution par Trivy. `npm audit` complète le contrôle npm. Aucun secret de production ni déploiement n'est utilisé.
 
