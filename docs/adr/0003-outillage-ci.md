@@ -7,7 +7,7 @@
 
 ## Décision proposée
 
-GitHub Actions exécute quatre jobs indépendants sur pull request vers `main` et push sur `main`. Le build Maven utilise Java 21 ; le build Angular utilise Node 24.24.0 et `npm ci`. Trivy scanne séparément les secrets et les dépendances Maven/npm avec un échec bloquant. `npm audit` complète le contrôle npm. Aucun secret de production ni déploiement n'est utilisé.
+GitHub Actions exécute quatre jobs indépendants sur pull request vers `main` et push sur `main`. Le build Maven utilise Java 21 ; le build Angular utilise Node 24.24.0 et `npm ci`. Trivy scanne séparément les secrets et les dépendances Maven/npm avec un échec bloquant. Les deux jobs Trivy exécutent Maven avant le scan pour remplir leur cache de POM : le premier run a échoué sur une limitation HTTP 429 de Maven Central pendant la résolution par Trivy. `npm audit` complète le contrôle npm. Aucun secret de production ni déploiement n'est utilisé.
 
 | Outil | Révision fixée | Licence annoncée |
 | --- | --- | --- |
@@ -21,4 +21,4 @@ Les actions sont fixées par SHA complet et les outils par version. Trivy Action
 
 ## Limites et vérification
 
-Le dépôt n'a pas encore de remote Git. Les contrôles de protection de branche ne peuvent donc pas être activés ou prouvés ici. La validation requiert un run GitHub réussi, puis une PR de test avec échec volontaire de chacun des quatre checks et fusion refusée. Les tests frontend, E2E, d'intégration PostgreSQL/Keycloak, SAST, SBOM et images ne sont pas encore disponibles dans le socle.
+Le dépôt GitHub est `abbkr1er/SIGEC`. La validation requiert un run GitHub réussi, puis une PR de test avec échec volontaire de chacun des quatre checks et fusion refusée. Les tests frontend, E2E, d'intégration PostgreSQL/Keycloak, SAST, SBOM et images ne sont pas encore disponibles dans le socle.

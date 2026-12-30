@@ -4,14 +4,14 @@
 
 - Date : 2026-12-30
 - Branche : `feat/SIG-004-ci` dans `SIGEC/sigec`
-- Ticket / statut : SIG-004 / EN_COURS (workflow et vérifications locales prêts ; run CI et protection de `main` non vérifiés)
+- Ticket / statut : SIG-004 / EN_COURS (premier run CI effectué ; scans à corriger et protection de `main` non vérifiée)
 - Dépendance : SIG-003 validé par le commit local `e56047f`
 - Fichiers modifiés : `.github/workflows/ci.yml`, `docs/ci/README.md`, `docs/adr/0003-outillage-ci.md`, ce journal
 - Décision proposée : GitHub Actions avec quatre jobs indépendants ; actions par SHA complet, Trivy v0.77.0 ; ADR-0003 en attente de validation
-- Commandes et résultats : Maven 3.9.12 `-o -B --no-transfer-progress verify` avec dépôt `.tools/m2` : code 0, BUILD SUCCESS, 1 test Modulith réussi ; `npm ci --offline` avec cache `.tools/npm-cache` : 252 paquets installés, 0 vulnérabilité signalée par l'audit en cache ; build Angular direct avec Node 24.24.0 : code 0, bundle généré ; YAML lu par SnakeYAML 2.7, quatre jobs présents ; `git diff --check` : code 0. Les premières tentatives Maven/npm sans configuration des caches locaux ont échoué puis ont été corrigées.
-- Tests non exécutés : workflow sur runner GitHub, Trivy, `npm audit` en ligne, tests frontend, PostgreSQL, Keycloak et E2E ; Docker Desktop sans daemon actif
-- Limites : aucun remote Git configuré ; protection de branche et refus de fusion sur check rouge non prouvés ; les avis du cache npm local peuvent être obsolètes
-- Prochaine action : relier le dépôt à l'hébergeur, exécuter la CI sur une PR, rendre les quatre checks obligatoires sur `main` et vérifier le refus de fusion ; faire valider ADR-0003
+- Commandes et résultats : Maven 3.9.12 `-o -B --no-transfer-progress verify` avec dépôt `.tools/m2` : code 0, BUILD SUCCESS, 1 test Modulith réussi ; `npm ci --offline` avec cache `.tools/npm-cache` : 252 paquets installés, 0 vulnérabilité signalée par l'audit en cache ; build Angular direct avec Node 24.24.0 : code 0, bundle généré ; YAML lu par SnakeYAML 2.7, quatre jobs présents ; `git diff --check` : code 0. Le premier run GitHub sur la PR #2 : `backend` et `frontend` réussis ; `secrets` et `dependencies` échoués sur HTTP 429 de Maven Central avant résultat de scan. Correction en cours : cache Maven préparé dans chaque job Trivy.
+- Tests non exécutés : scan Trivy complet, tests frontend, PostgreSQL, Keycloak et E2E ; Docker Desktop sans daemon actif
+- Limites : dépôt GitHub public `abbkr1er/SIGEC` avec PR #1 (SIG-003) et PR #2 (SIG-004) ouvertes ; protection de branche et refus de fusion sur check rouge non prouvés ; les avis du cache npm local peuvent être obsolètes
+- Prochaine action : relancer la CI sur la PR #2, rendre les quatre checks obligatoires sur `main` et vérifier le refus de fusion ; faire valider ADR-0003
 
 ## Historique SIG-003
 
