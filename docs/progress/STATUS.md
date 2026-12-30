@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-008 — Isolation physique
+
+- Date : 2026-12-30
+- Branche : `feat/SIG-008-isolation`, basée sur le commit local SIG-007 `1abb448` ; aucun push
+- Ticket / statut : SIG-008 / DONE pour le rôle runtime bancaire (RLS, FK de périmètre et refus interinstitution vérifiés avec un rôle non propriétaire)
+- Dépendance : SIG-007 terminé, V001/V002 validées sur PostgreSQL 18.7
+- Fichiers modifiés : `sigec-backend/src/main/resources/db/migration/V003__institution_isolation.sql`, `sigec-backend/src/test/java/com/sigec/database/InstitutionIsolationTest.java`, adaptation du test SIG-007 pour cibler V002, `sigec-database/README.md`, ce journal
+- Décisions : `security.current_institution_id()` lit un contexte transactionnel `sigec.institution_id` ; RLS sur les tables bancaires opérationnelles et audit ; FK composites pour partie/dossier/transfert ; accès retiré au runtime sur les tables globales ou polymorphes non encore cloisonnées. Aucun privilège BYPASSRLS ni propriété de table pour le rôle runtime
+- Commandes et résultats : `mvn -o verify` avec JDK 21 et Docker Desktop : BUILD SUCCESS, 11 tests, zéro échec ; Testcontainers PostgreSQL 18.7 : V001–V003 appliquées et validées. Deux banques fictives : FK croisées refusées (`23503`), lignes étrangères invisibles, écriture sous mauvaise institution refusée (`42501`), absence de contexte = zéro ligne, contexte `SET LOCAL` effacé après commit sur la même connexion ; audit filtré ; inventaire SQL : aucune table lisible par `sigec_runtime` dans les schémas sensibles sans RLS
+- Tests non exécutés : autorisation nationale/régionale et IAM applicatif, objets polymorphes, notifications et intégrations, tests E2E ; le runtime n'a pas accès à ces tables en attendant un périmètre vérifiable
+- Limites : le contexte doit être posé par le serveur après vérification de l'identité, jamais depuis une valeur client ; le rôle `sigec_runtime` reste NOLOGIN dans les tests. RLS est une défense supplémentaire et ne remplace pas les autorisations de chaque endpoint. Aucune API métier exposée par ce ticket
+- Prochaine action : SIG-009 (transactions et concurrence) selon le backlog ; intégrer ensuite le contexte transactionnel dans les adaptateurs applicatifs
+
 ## SIG-007 — Migrations Flyway
 
 - Date : 2026-12-30

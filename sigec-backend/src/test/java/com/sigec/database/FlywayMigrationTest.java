@@ -39,7 +39,7 @@ class FlywayMigrationTest {
             }
 
             Flyway complete = Flyway.configure().dataSource(database.getJdbcUrl(), database.getUsername(),
-                    database.getPassword()).load();
+                    database.getPassword()).target("002").load();
             assertEquals(1, complete.migrate().migrationsExecuted);
             complete.validate();
             assertNotNull(complete.info().current());
