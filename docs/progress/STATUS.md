@@ -4,14 +4,14 @@
 
 - Date : 2026-12-30
 - Branche : `feat/SIG-004-ci` dans `SIGEC/sigec`
-- Ticket / statut : SIG-004 / EN_COURS (quatre jobs CI verts et protection de `main` active ; revue et essai d'un check rouge en attente)
+- Ticket / statut : SIG-004 / EN_COURS (quatre jobs CI verts, protection de `main` active et test négatif effectué ; revue et validation humaine en attente)
 - Dépendance : SIG-003 validé, PR #1 fusionnée dans `main` le 2026-12-30
 - Fichiers modifiés : `.github/workflows/ci.yml`, `docs/ci/README.md`, `docs/adr/0003-outillage-ci.md`, ce journal
 - Décision proposée : GitHub Actions avec quatre jobs indépendants ; actions par SHA complet, Trivy v0.77.0 ; ADR-0003 en attente de validation
 - Commandes et résultats : Maven 3.9.12 `-o -B --no-transfer-progress verify` avec dépôt `.tools/m2` : code 0, BUILD SUCCESS, 1 test Modulith réussi ; `npm ci --offline` avec cache `.tools/npm-cache` : 252 paquets installés, 0 vulnérabilité signalée par l'audit en cache ; build Angular direct avec Node 24.24.0 : code 0, bundle généré ; YAML lu par SnakeYAML 2.7, quatre jobs présents ; `git diff --check` : code 0. Premier run GitHub PR #2 : `backend` et `frontend` réussis ; `secrets` et `dependencies` échoués sur HTTP 429 de Maven Central avant résultat de scan. Après préparation du cache Maven dans chaque job Trivy, [run CI #3](https://github.com/abbkr1er/SIGEC/actions/runs/52727871172) : quatre jobs réussis. Après actualisation de la branche depuis `main` (`b4c667b`), GitHub affiche encore quatre checks réussis sur la PR #2 et une fusion bloquée faute d'approbation.
 - Tests non exécutés : tests frontend automatisés, PostgreSQL, Keycloak et E2E ; Docker Desktop sans daemon actif
-- Limites : dépôt GitHub public `abbkr1er/SIGEC` ; [règle active de `main`](https://github.com/abbkr1er/SIGEC/settings/rules/30898627) sans contournement, exigeant une PR, une approbation et les checks `backend`, `frontend`, `secrets`, `dependencies` ; blocage faute de revue observé, refus de fusion sur check rouge non testé ; les avis du cache npm local peuvent être obsolètes
-- Prochaine action : obtenir une revue indépendante de SIG-004 (PR #2), essayer un check volontairement rouge sur une PR de test sans modifier `main`, puis valider ADR-0003 et fusionner SIG-004
+- Limites : dépôt GitHub public `abbkr1er/SIGEC` ; [règle active de `main`](https://github.com/abbkr1er/SIGEC/settings/rules/30898627) sans contournement, exigeant une PR, une approbation et les checks `backend`, `frontend`, `secrets`, `dependencies` ; sur la [PR de test #3](https://github.com/abbkr1er/SIGEC/pull/3), le [run négatif](https://github.com/abbkr1er/SIGEC/actions/runs/52771128143) a affiché les quatre checks en échec et marqués « Required », avec bouton de fusion désactivé ; l'absence de revue bloquait également cette PR ; la PR #3 a été fermée sans fusion ; les avis du cache npm local peuvent être obsolètes
+- Prochaine action : obtenir une revue indépendante de SIG-004 (PR #2), valider ADR-0003 et fusionner SIG-004 après satisfaction des règles de `main`
 
 ## Historique SIG-003
 
