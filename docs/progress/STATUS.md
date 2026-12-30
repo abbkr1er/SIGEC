@@ -4,14 +4,14 @@
 
 - Date : 2026-12-30
 - Branche : `feat/SIG-004-ci` dans `SIGEC/sigec`
-- Ticket / statut : SIG-004 / EN_COURS (premier run CI effectué ; scans à corriger et protection de `main` non vérifiée)
+- Ticket / statut : SIG-004 / EN_COURS (quatre jobs CI verts sur PR #2 ; protection de `main` non vérifiée)
 - Dépendance : SIG-003 validé par le commit local `e56047f`
 - Fichiers modifiés : `.github/workflows/ci.yml`, `docs/ci/README.md`, `docs/adr/0003-outillage-ci.md`, ce journal
 - Décision proposée : GitHub Actions avec quatre jobs indépendants ; actions par SHA complet, Trivy v0.77.0 ; ADR-0003 en attente de validation
-- Commandes et résultats : Maven 3.9.12 `-o -B --no-transfer-progress verify` avec dépôt `.tools/m2` : code 0, BUILD SUCCESS, 1 test Modulith réussi ; `npm ci --offline` avec cache `.tools/npm-cache` : 252 paquets installés, 0 vulnérabilité signalée par l'audit en cache ; build Angular direct avec Node 24.24.0 : code 0, bundle généré ; YAML lu par SnakeYAML 2.7, quatre jobs présents ; `git diff --check` : code 0. Le premier run GitHub sur la PR #2 : `backend` et `frontend` réussis ; `secrets` et `dependencies` échoués sur HTTP 429 de Maven Central avant résultat de scan. Correction en cours : cache Maven préparé dans chaque job Trivy.
-- Tests non exécutés : scan Trivy complet, tests frontend, PostgreSQL, Keycloak et E2E ; Docker Desktop sans daemon actif
+- Commandes et résultats : Maven 3.9.12 `-o -B --no-transfer-progress verify` avec dépôt `.tools/m2` : code 0, BUILD SUCCESS, 1 test Modulith réussi ; `npm ci --offline` avec cache `.tools/npm-cache` : 252 paquets installés, 0 vulnérabilité signalée par l'audit en cache ; build Angular direct avec Node 24.24.0 : code 0, bundle généré ; YAML lu par SnakeYAML 2.7, quatre jobs présents ; `git diff --check` : code 0. Premier run GitHub PR #2 : `backend` et `frontend` réussis ; `secrets` et `dependencies` échoués sur HTTP 429 de Maven Central avant résultat de scan. Après préparation du cache Maven dans chaque job Trivy, [run CI #2](https://github.com/abbkr1er/SIGEC/actions/runs/52727494733) : quatre jobs réussis en 32 s, y compris les deux scans et l'audit npm.
+- Tests non exécutés : tests frontend automatisés, PostgreSQL, Keycloak et E2E ; Docker Desktop sans daemon actif
 - Limites : dépôt GitHub public `abbkr1er/SIGEC` avec PR #1 (SIG-003) et PR #2 (SIG-004) ouvertes ; protection de branche et refus de fusion sur check rouge non prouvés ; les avis du cache npm local peuvent être obsolètes
-- Prochaine action : relancer la CI sur la PR #2, rendre les quatre checks obligatoires sur `main` et vérifier le refus de fusion ; faire valider ADR-0003
+- Prochaine action : faire revoir et fusionner SIG-003 (PR #1), puis rendre les quatre checks obligatoires sur `main` et vérifier le refus de fusion ; faire valider ADR-0003 et revoir SIG-004 (PR #2)
 
 ## Historique SIG-003
 
