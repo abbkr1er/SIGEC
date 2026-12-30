@@ -2,7 +2,7 @@
 
 - Ticket : SIG-004
 - Date : 2026-12-30
-- Statut : proposé, run CI vert ; protection de branche et validation humaine en attente
+- Statut : proposé, runs CI verts et protection de branche active ; validation humaine en attente
 - Références internes : `docs/kit/10_Securite.md` (SEC-120, ST15), `docs/kit/12_Tests.md` (§ 10)
 
 ## Décision proposée
@@ -21,4 +21,4 @@ Les actions sont fixées par SHA complet et les outils par version. Trivy Action
 
 ## Limites et vérification
 
-Le dépôt GitHub est `abbkr1er/SIGEC`. Le [run CI #2](https://github.com/abbkr1er/SIGEC/actions/runs/52727494733) a réussi ses quatre jobs après préparation du cache Maven. La validation finale requiert la protection de `main`, puis une PR de test avec échec volontaire de chacun des quatre checks et fusion refusée. Les tests frontend, E2E, d'intégration PostgreSQL/Keycloak, SAST, SBOM et images ne sont pas encore disponibles dans le socle.
+Le dépôt GitHub est `abbkr1er/SIGEC`. Le [run CI #3](https://github.com/abbkr1er/SIGEC/actions/runs/52727871172) a réussi ses quatre jobs après préparation du cache Maven. La [règle de `main`](https://github.com/abbkr1er/SIGEC/settings/rules/30898627) est active : PR, une approbation, quatre checks GitHub Actions, branche à jour et aucun contournement. Sur la PR #2, GitHub affiche quatre checks réussis et une fusion bloquée faute de revue. Le refus de fusion sur check rouge reste à vérifier par une PR de test. Les tests frontend, E2E, d'intégration PostgreSQL/Keycloak, SAST, SBOM et images ne sont pas encore disponibles dans le socle.

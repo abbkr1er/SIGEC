@@ -4,14 +4,14 @@
 
 - Date : 2026-12-30
 - Branche : `feat/SIG-004-ci` dans `SIGEC/sigec`
-- Ticket / statut : SIG-004 / EN_COURS (quatre jobs CI verts sur PR #2 ; protection de `main` non vérifiée)
-- Dépendance : SIG-003 validé par le commit local `e56047f`
+- Ticket / statut : SIG-004 / EN_COURS (quatre jobs CI verts et protection de `main` active ; revue et essai d'un check rouge en attente)
+- Dépendance : SIG-003 validé, PR #1 fusionnée dans `main` le 2026-12-30
 - Fichiers modifiés : `.github/workflows/ci.yml`, `docs/ci/README.md`, `docs/adr/0003-outillage-ci.md`, ce journal
 - Décision proposée : GitHub Actions avec quatre jobs indépendants ; actions par SHA complet, Trivy v0.77.0 ; ADR-0003 en attente de validation
-- Commandes et résultats : Maven 3.9.12 `-o -B --no-transfer-progress verify` avec dépôt `.tools/m2` : code 0, BUILD SUCCESS, 1 test Modulith réussi ; `npm ci --offline` avec cache `.tools/npm-cache` : 252 paquets installés, 0 vulnérabilité signalée par l'audit en cache ; build Angular direct avec Node 24.24.0 : code 0, bundle généré ; YAML lu par SnakeYAML 2.7, quatre jobs présents ; `git diff --check` : code 0. Premier run GitHub PR #2 : `backend` et `frontend` réussis ; `secrets` et `dependencies` échoués sur HTTP 429 de Maven Central avant résultat de scan. Après préparation du cache Maven dans chaque job Trivy, [run CI #2](https://github.com/abbkr1er/SIGEC/actions/runs/52727494733) : quatre jobs réussis en 32 s, y compris les deux scans et l'audit npm.
+- Commandes et résultats : Maven 3.9.12 `-o -B --no-transfer-progress verify` avec dépôt `.tools/m2` : code 0, BUILD SUCCESS, 1 test Modulith réussi ; `npm ci --offline` avec cache `.tools/npm-cache` : 252 paquets installés, 0 vulnérabilité signalée par l'audit en cache ; build Angular direct avec Node 24.24.0 : code 0, bundle généré ; YAML lu par SnakeYAML 2.7, quatre jobs présents ; `git diff --check` : code 0. Premier run GitHub PR #2 : `backend` et `frontend` réussis ; `secrets` et `dependencies` échoués sur HTTP 429 de Maven Central avant résultat de scan. Après préparation du cache Maven dans chaque job Trivy, [run CI #3](https://github.com/abbkr1er/SIGEC/actions/runs/52727871172) : quatre jobs réussis. Après actualisation de la branche depuis `main` (`b4c667b`), GitHub affiche encore quatre checks réussis sur la PR #2 et une fusion bloquée faute d'approbation.
 - Tests non exécutés : tests frontend automatisés, PostgreSQL, Keycloak et E2E ; Docker Desktop sans daemon actif
-- Limites : dépôt GitHub public `abbkr1er/SIGEC` avec PR #1 (SIG-003) et PR #2 (SIG-004) ouvertes ; protection de branche et refus de fusion sur check rouge non prouvés ; les avis du cache npm local peuvent être obsolètes
-- Prochaine action : faire revoir et fusionner SIG-003 (PR #1), puis rendre les quatre checks obligatoires sur `main` et vérifier le refus de fusion ; faire valider ADR-0003 et revoir SIG-004 (PR #2)
+- Limites : dépôt GitHub public `abbkr1er/SIGEC` ; [règle active de `main`](https://github.com/abbkr1er/SIGEC/settings/rules/30898627) sans contournement, exigeant une PR, une approbation et les checks `backend`, `frontend`, `secrets`, `dependencies` ; blocage faute de revue observé, refus de fusion sur check rouge non testé ; les avis du cache npm local peuvent être obsolètes
+- Prochaine action : obtenir une revue indépendante de SIG-004 (PR #2), essayer un check volontairement rouge sur une PR de test sans modifier `main`, puis valider ADR-0003 et fusionner SIG-004
 
 ## Historique SIG-003
 
