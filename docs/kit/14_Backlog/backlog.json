@@ -1,0 +1,746 @@
+[
+  {
+    "id": "SIG-001",
+    "jour": 1,
+    "epic": "Socle",
+    "titre": "Figer ADR et versions",
+    "priorite": "P0",
+    "user_story": "En tant que responsable socle, je veux figer ADR et versions afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Matrice de compatibilité Java 21, Spring, Angular, PostgreSQL et Keycloak approuvée; dépendances verrouillées",
+    "references": "02,03,04",
+    "dependances": [],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-002",
+    "jour": 1,
+    "epic": "Socle",
+    "titre": "Résoudre précision décimale",
+    "priorite": "P0",
+    "user_story": "En tant que responsable socle, je veux résoudre précision décimale afin de disposer d’un résultat vérifiable.",
+    "acceptation": "ADR NUMERIC(24,8) proposé; SQL, API et tests alignés après validation; aucune perte silencieuse",
+    "references": "02,06,08,12",
+    "dependances": [
+      "SIG-001"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-003",
+    "jour": 1,
+    "epic": "Socle",
+    "titre": "Initialiser monorepo",
+    "priorite": "P0",
+    "user_story": "En tant que responsable socle, je veux initialiser monorepo afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Arborescence canonique et AGENTS.md présents; compilation Maven et Angular reproductible",
+    "references": "04",
+    "dependances": [
+      "SIG-001"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-004",
+    "jour": 2,
+    "epic": "Socle",
+    "titre": "Pipeline CI",
+    "priorite": "P0",
+    "user_story": "En tant que responsable socle, je veux pipeline CI afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Build, tests, scan secrets et dépendances bloquent les merges en échec",
+    "references": "10,12",
+    "dependances": [
+      "SIG-003"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-005",
+    "jour": 2,
+    "epic": "Socle",
+    "titre": "Compose local",
+    "priorite": "P0",
+    "user_story": "En tant que responsable socle, je veux compose local afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Services privés démarrent avec healthchecks; aucun secret dans Git",
+    "references": "11",
+    "dependances": [
+      "SIG-003"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-006",
+    "jour": 2,
+    "epic": "Socle",
+    "titre": "Contrats communs",
+    "priorite": "P0",
+    "user_story": "En tant que responsable socle, je veux contrats communs afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Problem Details, correlation ID, pagination, validation et montants décimaux testés",
+    "references": "08",
+    "dependances": [
+      "SIG-003"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-007",
+    "jour": 3,
+    "epic": "Données",
+    "titre": "Migrations Flyway",
+    "priorite": "P0",
+    "user_story": "En tant que responsable données, je veux migrations Flyway afin de disposer d’un résultat vérifiable.",
+    "acceptation": "V001 exécutée sur PostgreSQL vierge; migration suivante pour contraintes et privilèges; tests de migration",
+    "references": "06",
+    "dependances": [
+      "SIG-002",
+      "SIG-005"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-008",
+    "jour": 3,
+    "epic": "Données",
+    "titre": "Isolation physique",
+    "priorite": "P0",
+    "user_story": "En tant que responsable données, je veux isolation physique afin de disposer d’un résultat vérifiable.",
+    "acceptation": "RLS et FK de périmètre vérifiées avec rôle non propriétaire; aucun accès croisé",
+    "references": "06,10,T01",
+    "dependances": [
+      "SIG-007"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-009",
+    "jour": 3,
+    "epic": "Données",
+    "titre": "Transactions et concurrence",
+    "priorite": "P0",
+    "user_story": "En tant que responsable données, je veux transactions et concurrence afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Verrouillage/version et idempotence atomique; deux requêtes concurrentes ne doublent pas une opération",
+    "references": "08,12",
+    "dependances": [
+      "SIG-007"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-010",
+    "jour": 4,
+    "epic": "Audit",
+    "titre": "Audit transactionnel",
+    "priorite": "P0",
+    "user_story": "En tant que responsable audit, je veux audit transactionnel afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Mutation et audit avant/après atomiques; panne audit annule mutation; append-only pour rôle applicatif",
+    "references": "01,10,T13",
+    "dependances": [
+      "SIG-007",
+      "SIG-009"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-011",
+    "jour": 4,
+    "epic": "Audit",
+    "titre": "Outbox et SMTP",
+    "priorite": "P0",
+    "user_story": "En tant que responsable audit, je veux outbox et SMTP afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Événement persistant avec mutation; retry borné, statut et alerte; Mailpit reçoit message fictif",
+    "references": "01,12,T15",
+    "dependances": [
+      "SIG-010"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-012",
+    "jour": 4,
+    "epic": "UI",
+    "titre": "Shell Angular",
+    "priorite": "P0",
+    "user_story": "En tant que responsable ui, je veux shell Angular afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Navigation selon profil, états erreur/chargement, bandeau données fictives",
+    "references": "09",
+    "dependances": [
+      "SIG-003",
+      "SIG-006"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-013",
+    "jour": 5,
+    "epic": "IAM",
+    "titre": "Keycloak OIDC",
+    "priorite": "P0",
+    "user_story": "En tant que responsable iam, je veux keycloak OIDC afin de disposer d’un résultat vérifiable.",
+    "acceptation": "PKCE, MFA, validation issuer/audience et expiration; aucun token dans localStorage",
+    "references": "10",
+    "dependances": [
+      "SIG-005"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-014",
+    "jour": 5,
+    "epic": "IAM",
+    "titre": "Identité et permissions",
+    "priorite": "P0",
+    "user_story": "En tant que responsable iam, je veux identité et permissions afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Personne stable distincte du compte; RBAC et périmètre contrôlés serveur",
+    "references": "05,10,T01",
+    "dependances": [
+      "SIG-008",
+      "SIG-013"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-015",
+    "jour": 6,
+    "epic": "IAM",
+    "titre": "Séparation des tâches",
+    "priorite": "P0",
+    "user_story": "En tant que responsable iam, je veux séparation des tâches afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Deux comptes d'une même personne ne peuvent approuver; admin technique sans droit réglementaire implicite",
+    "references": "10,T14",
+    "dependances": [
+      "SIG-014"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-016",
+    "jour": 6,
+    "epic": "IAM",
+    "titre": "Tests accès croisé",
+    "priorite": "P0",
+    "user_story": "En tant que responsable iam, je veux tests accès croisé afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Listes, détails, exports et actions refusent accès hors institution; preuves CI",
+    "references": "10,12",
+    "dependances": [
+      "SIG-014",
+      "SIG-015"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-017",
+    "jour": 7,
+    "epic": "Référentiels",
+    "titre": "Pays, devises, taux, calendriers",
+    "priorite": "P0",
+    "user_story": "En tant que responsable référentiels, je veux pays, devises, taux, calendriers afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Six pays chargés; taux datés et décimaux; calendrier déterministe",
+    "references": "05,13",
+    "dependances": [
+      "SIG-007"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-018",
+    "jour": 7,
+    "epic": "Référentiels",
+    "titre": "Institutions et comptes fictifs",
+    "priorite": "P0",
+    "user_story": "En tant que responsable référentiels, je veux institutions et comptes fictifs afin de disposer d’un résultat vérifiable.",
+    "acceptation": "12 banques et 36 identités provisionnées sans mot de passe partagé; MFA configuré",
+    "references": "13,T01",
+    "dependances": [
+      "SIG-014",
+      "SIG-017"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-019",
+    "jour": 8,
+    "epic": "Réglementation",
+    "titre": "Modèle déclaratif typé",
+    "priorite": "P0",
+    "user_story": "En tant que responsable réglementation, je veux modèle déclaratif typé afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Conditions, paramètres, exemptions et formules bornés; aucun script arbitraire",
+    "references": "07",
+    "dependances": [
+      "SIG-007",
+      "SIG-017"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-020",
+    "jour": 8,
+    "epic": "Réglementation",
+    "titre": "Résolution temporelle",
+    "priorite": "P0",
+    "user_story": "En tant que responsable réglementation, je veux résolution temporelle afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Version applicable, portée, priorité; absence ou conflit obligatoire bloque",
+    "references": "07,T16",
+    "dependances": [
+      "SIG-019"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-021",
+    "jour": 9,
+    "epic": "Réglementation",
+    "titre": "Cycle Maker-Checker",
+    "priorite": "P0",
+    "user_story": "En tant que responsable réglementation, je veux cycle Maker-Checker afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Soumission fige empreinte; approbation distincte; version active immuable; activation idempotente",
+    "references": "07,T14",
+    "dependances": [
+      "SIG-010",
+      "SIG-015",
+      "SIG-019",
+      "SIG-020"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-022",
+    "jour": 9,
+    "epic": "Réglementation",
+    "titre": "Simulation et notifications",
+    "priorite": "P0",
+    "user_story": "En tant que responsable réglementation, je veux simulation et notifications afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Comparaison 70/80 fictive sans mutation historique; notifications obligatoires et preuve d'exécution",
+    "references": "07,T15,T16",
+    "dependances": [
+      "SIG-011",
+      "SIG-021"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-023",
+    "jour": 10,
+    "epic": "Domiciliation",
+    "titre": "Créer dossier et parties",
+    "priorite": "P0",
+    "user_story": "En tant que responsable domiciliation, je veux créer dossier et parties afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Montant, devise, pièces, référence unique; validation des champs et audit",
+    "references": "01,08,T02",
+    "dependances": [
+      "SIG-017",
+      "SIG-018",
+      "SIG-020"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-024",
+    "jour": 10,
+    "epic": "Domiciliation",
+    "titre": "Workflow de validation",
+    "priorite": "P0",
+    "user_story": "En tant que responsable domiciliation, je veux workflow de validation afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Soumission et décision par personne distincte; transitions invalides refusées",
+    "references": "01,T02",
+    "dependances": [
+      "SIG-015",
+      "SIG-023"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-025",
+    "jour": 11,
+    "epic": "Transfert",
+    "titre": "Saisie et contrôle",
+    "priorite": "P0",
+    "user_story": "En tant que responsable transfert, je veux saisie et contrôle afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Justificatifs et règles évalués; TRF-001 bloqué sans pièce",
+    "references": "01,07,13",
+    "dependances": [
+      "SIG-020",
+      "SIG-024"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-026",
+    "jour": 11,
+    "epic": "Transfert",
+    "titre": "Exécution simulée",
+    "priorite": "P0",
+    "user_story": "En tant que responsable transfert, je veux exécution simulée afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Référence externe unique; rejeu sans double exécution; aucun mouvement réel",
+    "references": "08,12",
+    "dependances": [
+      "SIG-009",
+      "SIG-025"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-027",
+    "jour": 12,
+    "epic": "Rapatriement",
+    "titre": "Obligations et échéances",
+    "priorite": "P0",
+    "user_story": "En tant que responsable rapatriement, je veux obligations et échéances afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Obligation issue du dossier; échéance configurable; retard signalé",
+    "references": "07,13",
+    "dependances": [
+      "SIG-024",
+      "SIG-020"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-028",
+    "jour": 12,
+    "epic": "Rapatriement",
+    "titre": "Encaissements partiels",
+    "priorite": "P0",
+    "user_story": "En tant que responsable rapatriement, je veux encaissements partiels afin de disposer d’un résultat vérifiable.",
+    "acceptation": "600k puis 400k EUR soldent 1M; doublon refusé; audit",
+    "references": "05,13",
+    "dependances": [
+      "SIG-009",
+      "SIG-027"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-029",
+    "jour": 13,
+    "epic": "Rétrocession",
+    "titre": "Calcul des obligations",
+    "priorite": "P0",
+    "user_story": "En tant que responsable rétrocession, je veux calcul des obligations afin de disposer d’un résultat vérifiable.",
+    "acceptation": "420k et 280k EUR au taux fictif 70%; version et assiette conservées",
+    "references": "07,13",
+    "dependances": [
+      "SIG-020",
+      "SIG-028"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-030",
+    "jour": 13,
+    "epic": "Rétrocession",
+    "titre": "Versements et rapprochement",
+    "priorite": "P0",
+    "user_story": "En tant que responsable rétrocession, je veux versements et rapprochement afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Affectations sans double consommation; clôture seulement après confirmation",
+    "references": "05,07",
+    "dependances": [
+      "SIG-029",
+      "SIG-026"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-031",
+    "jour": 14,
+    "epic": "Allocation",
+    "titre": "Demande et quota",
+    "priorite": "P0",
+    "user_story": "En tant que responsable allocation, je veux demande et quota afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Réservation atomique; dépassement bloqué; décision motivée",
+    "references": "07,13",
+    "dependances": [
+      "SIG-009",
+      "SIG-020"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-032",
+    "jour": 14,
+    "epic": "Conformité",
+    "titre": "Alertes et contrôles",
+    "priorite": "P0",
+    "user_story": "En tant que responsable conformité, je veux alertes et contrôles afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Retard, conflit et pièce absente visibles; historique et résolution motivée",
+    "references": "07,09",
+    "dependances": [
+      "SIG-020",
+      "SIG-027"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-033",
+    "jour": 15,
+    "epic": "Documents",
+    "titre": "Pièces et accès",
+    "priorite": "P0",
+    "user_story": "En tant que responsable documents, je veux pièces et accès afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Taille/type contrôlés, stockage privé, téléchargement autorisé et audit",
+    "references": "10",
+    "dependances": [
+      "SIG-014",
+      "SIG-023"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-034",
+    "jour": 15,
+    "epic": "Gouvernance",
+    "titre": "Écrans règles et audit",
+    "priorite": "P0",
+    "user_story": "En tant que responsable gouvernance, je veux écrans règles et audit afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Comparaison versions, preuve, décisions, statut notifications; accès par rôle",
+    "references": "09",
+    "dependances": [
+      "SIG-012",
+      "SIG-021",
+      "SIG-022"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-035",
+    "jour": 16,
+    "epic": "Reporting",
+    "titre": "Dashboard régional et national",
+    "priorite": "P0",
+    "user_story": "En tant que responsable reporting, je veux dashboard régional et national afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Agrégats vérifiés par devise et périmètre; aucune addition multidevise brute",
+    "references": "09,12",
+    "dependances": [
+      "SIG-028",
+      "SIG-030",
+      "SIG-032"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-036",
+    "jour": 16,
+    "epic": "Reporting",
+    "titre": "Dashboard banque",
+    "priorite": "P0",
+    "user_story": "En tant que responsable reporting, je veux dashboard banque afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Dossiers et soldes limités à institution; filtres et drilldown",
+    "references": "09",
+    "dependances": [
+      "SIG-012",
+      "SIG-024"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-037",
+    "jour": 17,
+    "epic": "Intégration",
+    "titre": "Simulateurs externes",
+    "priorite": "P0",
+    "user_story": "En tant que responsable intégration, je veux simulateurs externes afin de disposer d’un résultat vérifiable.",
+    "acceptation": "CBS, douanes, règlement et BEAC fictifs; timeout, doublon et erreur testés",
+    "references": "08,13",
+    "dependances": [
+      "SIG-006",
+      "SIG-026"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-038",
+    "jour": 17,
+    "epic": "Intégration",
+    "titre": "Rapprochement",
+    "priorite": "P0",
+    "user_story": "En tant que responsable intégration, je veux rapprochement afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Écarts identifiés; décision motivée et audit; rejeu sans duplication",
+    "references": "05,08",
+    "dependances": [
+      "SIG-030",
+      "SIG-037"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-039",
+    "jour": 18,
+    "epic": "Recette",
+    "titre": "Parcours E2E",
+    "priorite": "P0",
+    "user_story": "En tant que responsable recette, je veux parcours E2E afin de disposer d’un résultat vérifiable.",
+    "acceptation": "EXP-001 complet et quatre scénarios secondaires; preuves Playwright",
+    "references": "12,13",
+    "dependances": [
+      "SIG-024",
+      "SIG-026",
+      "SIG-028",
+      "SIG-030",
+      "SIG-031",
+      "SIG-032",
+      "SIG-033",
+      "SIG-034",
+      "SIG-035",
+      "SIG-036",
+      "SIG-038"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-040",
+    "jour": 18,
+    "epic": "Recette",
+    "titre": "Sécurité et performance",
+    "priorite": "P0",
+    "user_story": "En tant que responsable recette, je veux sécurité et performance afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Tests P0, 20 utilisateurs, 10k dossiers, p95 lectures simples <2s; rapport réel",
+    "references": "10,12",
+    "dependances": [
+      "SIG-016",
+      "SIG-039"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-041",
+    "jour": 19,
+    "epic": "Déploiement",
+    "titre": "Droplet et HTTPS",
+    "priorite": "P0",
+    "user_story": "En tant que responsable déploiement, je veux droplet et HTTPS afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Pare-feu, TLS, services privés, secrets hors Git, accès restreint",
+    "references": "11",
+    "dependances": [
+      "SIG-004",
+      "SIG-005",
+      "SIG-013",
+      "SIG-040"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-042",
+    "jour": 19,
+    "epic": "Déploiement",
+    "titre": "Sauvegarde et restauration",
+    "priorite": "P0",
+    "user_story": "En tant que responsable déploiement, je veux sauvegarde et restauration afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Restauration isolée vérifiée; RPO 24h et RTO 4h mesurés",
+    "references": "11,12",
+    "dependances": [
+      "SIG-041"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-043",
+    "jour": 20,
+    "epic": "Recette",
+    "titre": "Répétition et décision Go/No-Go",
+    "priorite": "P0",
+    "user_story": "En tant que responsable recette, je veux répétition et décision Go/No-Go afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Tous P0 applicables réussis, aucune S1/S2, PV signé; sinon report",
+    "references": "12,16",
+    "dependances": [
+      "SIG-039",
+      "SIG-040",
+      "SIG-042"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-044",
+    "jour": 20,
+    "epic": "Recette",
+    "titre": "Livraison versionnée",
+    "priorite": "P0",
+    "user_story": "En tant que responsable recette, je veux livraison versionnée afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Tag v0.1, SBOM, preuves, runbook et limites; archive sans secrets",
+    "references": "04,11,12",
+    "dependances": [
+      "SIG-043"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-045",
+    "jour": 16,
+    "epic": "Reporting",
+    "titre": "Exports avancés",
+    "priorite": "P1",
+    "user_story": "En tant que responsable reporting, je veux exports avancés afin de disposer d’un résultat vérifiable.",
+    "acceptation": "CSV/PDF contrôlés et réconciliés; pas de fuite de périmètre",
+    "references": "09",
+    "dependances": [
+      "SIG-035"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-046",
+    "jour": 17,
+    "epic": "UI",
+    "titre": "Traduction exhaustive",
+    "priorite": "P1",
+    "user_story": "En tant que responsable ui, je veux traduction exhaustive afin de disposer d’un résultat vérifiable.",
+    "acceptation": "FR/EN vérifiés, navigation clavier et contrastes",
+    "references": "09",
+    "dependances": [
+      "SIG-035"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-047",
+    "jour": 18,
+    "epic": "Reporting",
+    "titre": "Rapports planifiés",
+    "priorite": "P1",
+    "user_story": "En tant que responsable reporting, je veux rapports planifiés afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Planification, statut et téléchargement autorisé",
+    "references": "09",
+    "dependances": [
+      "SIG-035"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-048",
+    "jour": null,
+    "epic": "Institutionnel",
+    "titre": "Connecteurs réels",
+    "priorite": "P2",
+    "user_story": "En tant que responsable institutionnel, je veux connecteurs réels afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Contrats BEAC approuvés, sandbox institutionnelle et tests homologués",
+    "references": "08",
+    "dependances": [
+      "SIG-044"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-049",
+    "jour": null,
+    "epic": "Institutionnel",
+    "titre": "HA et PRA",
+    "priorite": "P2",
+    "user_story": "En tant que responsable institutionnel, je veux hA et PRA afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Architecture cible, résidence, bascule et restauration validées",
+    "references": "10,11",
+    "dependances": [
+      "SIG-044"
+    ],
+    "statut": "TODO"
+  },
+  {
+    "id": "SIG-050",
+    "jour": null,
+    "epic": "Institutionnel",
+    "titre": "Homologation",
+    "priorite": "P2",
+    "user_story": "En tant que responsable institutionnel, je veux homologation afin de disposer d’un résultat vérifiable.",
+    "acceptation": "Audit indépendant, recette institutionnelle et autorisation formelle",
+    "references": "10,12",
+    "dependances": [
+      "SIG-044"
+    ],
+    "statut": "TODO"
+  }
+]

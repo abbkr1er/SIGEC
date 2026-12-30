@@ -1,0 +1,85 @@
+{
+  "simulation_only": true,
+  "duration_minutes": 45,
+  "status": "NOT_EXECUTED",
+  "steps": [
+    {
+      "id": "DEM-01",
+      "title": "Tableau de bord",
+      "status": "NOT_EXECUTED",
+      "evidence": null
+    },
+    {
+      "id": "DEM-02",
+      "title": "Domiciliation EXP-001",
+      "status": "NOT_EXECUTED",
+      "evidence": null
+    },
+    {
+      "id": "DEM-03",
+      "title": "Validation distincte",
+      "status": "NOT_EXECUTED",
+      "evidence": null
+    },
+    {
+      "id": "DEM-04",
+      "title": "Encaissements 600000 et 400000 EUR",
+      "status": "NOT_EXECUTED",
+      "evidence": null
+    },
+    {
+      "id": "DEM-05",
+      "title": "Obligations 420000 et 280000 EUR",
+      "status": "NOT_EXECUTED",
+      "evidence": null
+    },
+    {
+      "id": "DEM-06",
+      "title": "Rapprochement et rejeu",
+      "status": "NOT_EXECUTED",
+      "evidence": null
+    },
+    {
+      "id": "DEM-07",
+      "title": "Simulation V2 800000 EUR",
+      "status": "NOT_EXECUTED",
+      "evidence": null
+    },
+    {
+      "id": "DEM-08",
+      "title": "Refus auto-approbation",
+      "status": "NOT_EXECUTED",
+      "evidence": null
+    },
+    {
+      "id": "DEM-09",
+      "title": "Approbation distincte et date effet",
+      "status": "NOT_EXECUTED",
+      "evidence": null
+    },
+    {
+      "id": "DEM-10",
+      "title": "Historique V1",
+      "status": "NOT_EXECUTED",
+      "evidence": null
+    },
+    {
+      "id": "DEM-11",
+      "title": "Audit et Mailpit",
+      "status": "NOT_EXECUTED",
+      "evidence": null
+    },
+    {
+      "id": "DEM-12",
+      "title": "Isolation institutionnelle",
+      "status": "NOT_EXECUTED",
+      "evidence": null
+    },
+    {
+      "id": "DEM-13",
+      "title": "Interfaces simulées",
+      "status": "NOT_EXECUTED",
+      "evidence": null
+    }
+  ]
+}

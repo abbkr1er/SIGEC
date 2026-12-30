@@ -1,0 +1,263 @@
+[
+  {
+    "id": "UI-101",
+    "titre": "Liste des dossiers",
+    "route": "/dossiers",
+    "api": "GET /dossiers",
+    "champs": "Référence, type import/export, banque, pays, devise, montant, statut, échéance",
+    "actions": "Filtrer, ouvrir, créer",
+    "controles": "Périmètre serveur ; pagination et états vides"
+  },
+  {
+    "id": "UI-102",
+    "titre": "Création de dossier",
+    "route": "/dossiers/new",
+    "api": "POST /dossiers",
+    "champs": "Type, partie, référence commerciale, devise, montant, dates, pièces",
+    "actions": "Enregistrer brouillon, annuler",
+    "controles": "Montant exact ; pièces selon règle ; pas de seuil local"
+  },
+  {
+    "id": "UI-103",
+    "titre": "Détail et chronologie",
+    "route": "/dossiers/:id",
+    "api": "GET /dossiers/{id}; POST /dossiers/{id}/submit; POST /dossiers/{id}/decisions",
+    "champs": "Résumé, pièces, obligations, décisions, preuves, historique",
+    "actions": "Soumettre, décider si autorisé",
+    "controles": "ETag ; motif ; état serveur ; aucune auto-validation interdite"
+  },
+  {
+    "id": "UI-104",
+    "titre": "Parties commerciales",
+    "route": "/parties",
+    "api": "GET /parties; POST /parties",
+    "champs": "Type, nom fictif, pays, identifiant, institution",
+    "actions": "Créer, consulter",
+    "controles": "Données synthétiques uniquement"
+  },
+  {
+    "id": "UI-110",
+    "titre": "Transferts internationaux",
+    "route": "/transfers",
+    "api": "GET /transfers; POST /transfers",
+    "champs": "Dossier, bénéficiaire, motif, devise, montant, banque destinataire, pièces",
+    "actions": "Créer, filtrer, ouvrir",
+    "controles": "Contrôle réglementaire serveur"
+  },
+  {
+    "id": "UI-111",
+    "titre": "Détail transfert",
+    "route": "/transfers/:id",
+    "api": "GET /transfers/{id}; POST /transfers/{id}/submit; POST /transfers/{id}/decisions; POST /transfers/{id}/execute",
+    "champs": "Montant, contrôles, décision, référence externe, statut",
+    "actions": "Soumettre, décider, demander exécution simulée",
+    "controles": "202 distinct de confirmation ; pas de double exécution"
+  },
+  {
+    "id": "UI-120",
+    "titre": "Rapatriements",
+    "route": "/repatriations",
+    "api": "GET /repatriations; POST /repatriations; POST /dossiers/{id}/repatriations",
+    "champs": "Dossier, obligation, encaissement, devise, date de valeur, référence externe",
+    "actions": "Déclarer encaissement, consulter solde",
+    "controles": "Affectation et résiduel calculés serveur"
+  },
+  {
+    "id": "UI-121",
+    "titre": "Détail rapatriement",
+    "route": "/repatriations/:id",
+    "api": "GET /repatriations/{id}; POST /repatriations/{id}/submit; POST /repatriations/{id}/decisions",
+    "champs": "Obligation, encaissements, reste, échéance, preuves",
+    "actions": "Soumettre, décider, initier rétrocession",
+    "controles": "Encaissements partiels visibles ; version réglementaire"
+  },
+  {
+    "id": "UI-130",
+    "titre": "Rétrocession",
+    "route": "/retrocession",
+    "api": "GET /retrocession; POST /retrocession; POST /repatriations/{id}/retrocession",
+    "champs": "Assiette, taux appliqué, devise, montant calculé, version",
+    "actions": "Créer, consulter calcul",
+    "controles": "Taux non modifiable dans formulaire métier"
+  },
+  {
+    "id": "UI-131",
+    "titre": "Détail rétrocession",
+    "route": "/retrocession/:id",
+    "api": "GET /retrocession/{id}; POST /retrocession/{id}/submit; POST /retrocession/{id}/decisions; POST /retrocession/{id}/settlement",
+    "champs": "Calcul détaillé, arrondi, décision, règlement, rapprochement",
+    "actions": "Soumettre, décider, demander règlement simulé",
+    "controles": "Pas de paiement réel ; confirmation externe requise"
+  },
+  {
+    "id": "UI-140",
+    "titre": "Allocation de devises",
+    "route": "/fx-requests",
+    "api": "GET /fx-requests; POST /fx-requests",
+    "champs": "Institution, devise, montant demandé, motif, pièces",
+    "actions": "Créer, consulter",
+    "controles": "Quota et disponibilité évalués serveur"
+  },
+  {
+    "id": "UI-141",
+    "titre": "Détail allocation",
+    "route": "/fx-requests/:id",
+    "api": "GET /fx-requests/{id}; POST /fx-requests/{id}/submit; POST /fx-requests/{id}/decisions; POST /fx-requests/{id}/reserve; POST /fx-requests/{id}/confirm",
+    "champs": "Demandé, approuvé, réservé, confirmé, dates",
+    "actions": "Soumettre, décider, réserver, confirmer selon état",
+    "controles": "Concurrence et disponibilité vérifiées serveur"
+  },
+  {
+    "id": "UI-150",
+    "titre": "Alertes conformité",
+    "route": "/alerts",
+    "api": "GET /alerts; GET /alerts/{id}; POST /alerts/{id}/assign; POST /alerts/{id}/resolve",
+    "champs": "Gravité, règle, dossier, échéance, responsable, motif",
+    "actions": "Assigner, résoudre avec justification",
+    "controles": "Résolution ne contourne pas une règle bloquante"
+  },
+  {
+    "id": "UI-151",
+    "titre": "File de validation",
+    "route": "/tasks",
+    "api": "GET /tasks; GET /tasks/{id}; POST /tasks/{id}/decisions",
+    "champs": "Type, demandeur, date, priorité, statut, preuve",
+    "actions": "Ouvrir, décider",
+    "controles": "Décision unique ; vérification personne stable"
+  },
+  {
+    "id": "UI-160",
+    "titre": "Catalogue réglementaire",
+    "route": "/regulatory/rules",
+    "api": "GET /regulatory/rules; POST /regulatory/rules",
+    "champs": "Code, libellé, domaine, versions, statut",
+    "actions": "Créer règle, consulter versions",
+    "controles": "Aucun script libre"
+  },
+  {
+    "id": "UI-161",
+    "titre": "Éditeur de version",
+    "route": "/regulatory/versions/new",
+    "api": "POST /regulatory/versions",
+    "champs": "Règle, référence juridique, périmètre, dates, paramètres typés, conditions, exemptions, priorité",
+    "actions": "Créer brouillon, prévisualiser",
+    "controles": "Éditeur déclaratif ; modification brouillon à contractualiser"
+  },
+  {
+    "id": "UI-162",
+    "titre": "Simulation réglementaire",
+    "route": "/regulatory/versions/:id/simulate",
+    "api": "POST /regulatory/versions/{id}/simulate",
+    "champs": "Version de référence, candidate, cas fictifs, entrées typées",
+    "actions": "Simuler, comparer résultats",
+    "controles": "Aucune mutation des opérations ; résultat non décisionnel"
+  },
+  {
+    "id": "UI-163",
+    "titre": "Validation réglementaire",
+    "route": "/regulatory/versions/:id",
+    "api": "GET /regulatory/versions/{id}; POST /regulatory/versions/{id}/submit; POST /regulatory/versions/{id}/approve; POST /regulatory/versions/{id}/reject; POST /regulatory/versions/{id}/withdraw",
+    "champs": "Diff avant/après, hash, auteur, date effet, simulation, motif",
+    "actions": "Soumettre, approuver, rejeter, demander retrait",
+    "controles": "Checker distinct ; retrait à approuver ; activation serveur"
+  },
+  {
+    "id": "UI-164",
+    "titre": "Textes juridiques",
+    "route": "/regulatory/legal-texts",
+    "api": "GET /regulatory/legal-texts; POST /regulatory/legal-texts",
+    "champs": "Référence, autorité, date, article, source",
+    "actions": "Créer référence, consulter",
+    "controles": "Sources officielles à valider ; données POC fictives"
+  },
+  {
+    "id": "UI-170",
+    "titre": "Audit",
+    "route": "/audit",
+    "api": "GET /audit/events; GET /audit/events/{id}",
+    "champs": "Acteur, action, objet, date, corrélation, avant/après",
+    "actions": "Filtrer, consulter",
+    "controles": "Lecture seule ; masquage des secrets et données non autorisées"
+  },
+  {
+    "id": "UI-171",
+    "titre": "Notifications",
+    "route": "/notifications",
+    "api": "GET /notifications; GET /notifications/{id}; POST /notifications/{id}/retry",
+    "champs": "Événement, destinataire masqué, état, tentatives, erreur",
+    "actions": "Consulter, relancer si habilité",
+    "controles": "Accepté SMTP ne signifie pas livré ; relance auditée"
+  },
+  {
+    "id": "UI-172",
+    "titre": "Politiques de notification",
+    "route": "/notification-policies",
+    "api": "GET /notification-policies; POST /notification-policies; POST /notification-policies/{id}/submit; POST /notification-policies/{id}/approve; POST /notification-policies/{id}/reject",
+    "champs": "Événement, modèle, destinataires, version",
+    "actions": "Créer, soumettre, décider",
+    "controles": "Événements obligatoires non désactivables"
+  },
+  {
+    "id": "UI-180",
+    "titre": "Référentiels",
+    "route": "/admin/referentials",
+    "api": "GET /countries; GET /currencies; GET /exchange-rates; GET /calendars",
+    "champs": "Code, libellé, taux, date, statut",
+    "actions": "Consulter, créer selon droits, valider taux",
+    "controles": "Aucun taux fictif présenté comme officiel"
+  },
+  {
+    "id": "UI-181",
+    "titre": "Institutions et agences",
+    "route": "/admin/institutions",
+    "api": "GET /institutions; POST /institutions; GET /branches; POST /branches",
+    "champs": "Type, pays, code, parent, statut",
+    "actions": "Créer, consulter",
+    "controles": "Hiérarchie et périmètre vérifiés"
+  },
+  {
+    "id": "UI-182",
+    "titre": "Habilitations",
+    "route": "/admin/grants",
+    "api": "GET /grants; POST /grants; POST /grants/{id}/revoke",
+    "champs": "Identité, rôle, périmètre, validité",
+    "actions": "Attribuer, révoquer",
+    "controles": "Pas de mot de passe ; administration IAM distincte"
+  },
+  {
+    "id": "UI-190",
+    "titre": "Documents",
+    "route": "/documents",
+    "api": "GET /documents; GET /documents/{id}; POST /documents",
+    "champs": "Type, dossier, nom, empreinte, état",
+    "actions": "Consulter métadonnées, ajouter",
+    "controles": "Upload binaire à contractualiser ; fichiers fictifs"
+  },
+  {
+    "id": "UI-191",
+    "titre": "Intégrations",
+    "route": "/integration/messages",
+    "api": "GET /integration/messages; GET /integration/messages/{id}; POST /integration/messages/{id}/reprocess",
+    "champs": "Système, référence, direction, statut, corrélation",
+    "actions": "Consulter, retraiter",
+    "controles": "Payload masqué ; rejeu idempotent"
+  },
+  {
+    "id": "UI-192",
+    "titre": "Rapprochements",
+    "route": "/reconciliation-batches",
+    "api": "GET /reconciliation-batches; POST /reconciliation-batches; POST /reconciliation-batches/{id}/run; POST /reconciliation-batches/{id}/decisions",
+    "champs": "Période, source, écarts, montants, statut",
+    "actions": "Lancer, examiner, décider",
+    "controles": "Écart non effacé ; traitement asynchrone"
+  },
+  {
+    "id": "UI-193",
+    "titre": "Rapports",
+    "route": "/reports",
+    "api": "GET /reports; GET /reports/{id}; POST /reports",
+    "champs": "Type, période, périmètre, devise, état",
+    "actions": "Générer, consulter",
+    "controles": "Téléchargement à contractualiser ; périmètre serveur"
+  }
+]

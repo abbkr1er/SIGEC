@@ -1,0 +1,439 @@
+{
+  "version": "1.0",
+  "status": "DRAFT",
+  "simulation_only": true,
+  "rules": [
+    {
+      "id": "RM-REF-01",
+      "category": "I",
+      "trigger": "Saisie de montant",
+      "inputs": "Devise active, montant décimal",
+      "expected": "Refuser montant nul ou négatif et devise inconnue.",
+      "test": "0 EUR refusé"
+    },
+    {
+      "id": "RM-REF-02",
+      "category": "O",
+      "trigger": "Conversion",
+      "inputs": "Source, date, sens du taux, arrondi",
+      "expected": "Exiger un taux positif approuvé et tracer sa référence.",
+      "test": "Taux absent : blocage"
+    },
+    {
+      "id": "RM-REF-03",
+      "category": "R",
+      "trigger": "Calcul échéance",
+      "inputs": "Calendrier versionné, jours ouvrés/calendaires, point de départ",
+      "expected": "Calculer la date avec convention de report approuvée.",
+      "test": "Jour férié : report configuré"
+    },
+    {
+      "id": "RM-ACC-01",
+      "category": "I",
+      "trigger": "Toute commande ou lecture",
+      "inputs": "Identité stable, rôle, institution, périmètre",
+      "expected": "Refuser hors périmètre, même via API.",
+      "test": "Banque A ne lit pas B"
+    },
+    {
+      "id": "RM-ACC-02",
+      "category": "I",
+      "trigger": "Validation",
+      "inputs": "Auteur et approbateur",
+      "expected": "Interdire auto-approbation même avec cumul de rôles.",
+      "test": "Même subject OIDC : refus"
+    },
+    {
+      "id": "RM-DOM-01",
+      "category": "R",
+      "trigger": "Soumission",
+      "inputs": "Sens, montant, devise, catégorie, seuil, exemptions",
+      "expected": "Déterminer obligation de domiciliation.",
+      "test": "Seuil fictif 10 000 : tester égalité"
+    },
+    {
+      "id": "RM-DOM-02",
+      "category": "R",
+      "trigger": "Soumission",
+      "inputs": "Liste des pièces par catégorie, conditions",
+      "expected": "Bloquer ou orienter vers examen selon règle.",
+      "test": "Facture requise absente"
+    },
+    {
+      "id": "RM-DOM-03",
+      "category": "R",
+      "trigger": "Création/validation",
+      "inputs": "Date contrat, délai, calendrier",
+      "expected": "Calculer échéance et enregistrer version.",
+      "test": "Délai modifié sans redéploiement"
+    },
+    {
+      "id": "RM-DOM-04",
+      "category": "I",
+      "trigger": "Création",
+      "inputs": "Institution, référence",
+      "expected": "Unicité de référence par institution.",
+      "test": "Doublon refusé"
+    },
+    {
+      "id": "RM-DOM-05",
+      "category": "O",
+      "trigger": "Transmission",
+      "inputs": "Circuit, rôles, étapes",
+      "expected": "Acheminer vers valideurs habilités.",
+      "test": "Étape sautée refusée"
+    },
+    {
+      "id": "RM-DOM-06",
+      "category": "R",
+      "trigger": "Amendement",
+      "inputs": "Conditions, pièces, délais",
+      "expected": "Réévaluer et soumettre nouvelle révision ; préserver historique.",
+      "test": "Montant amendé : nouvelle décision"
+    },
+    {
+      "id": "RM-TRF-01",
+      "category": "R",
+      "trigger": "Soumission",
+      "inputs": "Motif, destination, catégorie, plafonds, exemptions",
+      "expected": "Décider admissibilité et pièces.",
+      "test": "Destination fictive restreinte"
+    },
+    {
+      "id": "RM-TRF-02",
+      "category": "R",
+      "trigger": "Rattachement",
+      "inputs": "Obligation de dossier, état, devise",
+      "expected": "Exiger dossier approuvé si applicable.",
+      "test": "Dossier absent : blocage"
+    },
+    {
+      "id": "RM-TRF-03",
+      "category": "R",
+      "trigger": "Approbation",
+      "inputs": "Plafond autorisé, cumul approuvé, montant demandé",
+      "expected": "Contrôler cumul sous verrou du dossier.",
+      "test": "50 000 - 20 000 : reste 30 000"
+    },
+    {
+      "id": "RM-TRF-04",
+      "category": "I",
+      "trigger": "Confirmation externe",
+      "inputs": "Référence externe, empreinte, état",
+      "expected": "Séparer décision et règlement simulé ; idempotence.",
+      "test": "Rejeu sans double mouvement"
+    },
+    {
+      "id": "RM-TRF-05",
+      "category": "R",
+      "trigger": "Instruction",
+      "inputs": "Seuils, motif, circuit renforcé",
+      "expected": "Orienter vers niveau habilité.",
+      "test": "Montant au-dessus du seuil : examen"
+    },
+    {
+      "id": "RM-REP-01",
+      "category": "R",
+      "trigger": "Domiciliation export approuvée",
+      "inputs": "Assiette, taux obligatoire, exemptions",
+      "expected": "Créer obligation selon règle.",
+      "test": "Assiette 1 M, taux fictif 100 %"
+    },
+    {
+      "id": "RM-REP-02",
+      "category": "R",
+      "trigger": "Création obligation",
+      "inputs": "Date de référence, délai, calendrier",
+      "expected": "Calculer échéance versionnée.",
+      "test": "Délai fictif 30 jours"
+    },
+    {
+      "id": "RM-REP-03",
+      "category": "I",
+      "trigger": "Approbation encaissement",
+      "inputs": "Montant, devise, dossier, référence externe",
+      "expected": "Cumul des encaissements approuvés uniquement ; même devise P0.",
+      "test": "600 000 puis 400 000 : solde zéro"
+    },
+    {
+      "id": "RM-REP-04",
+      "category": "R",
+      "trigger": "Contrôle échéance",
+      "inputs": "Solde, date, tolérance, exemptions",
+      "expected": "Créer alerte si condition de retard vraie.",
+      "test": "Solde positif après échéance"
+    },
+    {
+      "id": "RM-REP-05",
+      "category": "I",
+      "trigger": "Affectation",
+      "inputs": "Encaissement, montant disponible",
+      "expected": "Empêcher double affectation et signaler excédent.",
+      "test": "Deux affectations concurrentes : une seule admissible"
+    },
+    {
+      "id": "RM-RET-01",
+      "category": "R",
+      "trigger": "Encaissement approuvé",
+      "inputs": "Catégorie, devise, exemptions, assiette",
+      "expected": "Déterminer base éligible.",
+      "test": "600 000 dont 100 000 exemptés : base 500 000"
+    },
+    {
+      "id": "RM-RET-02",
+      "category": "R",
+      "trigger": "Calcul obligation",
+      "inputs": "Base, formule, taux, précision, arrondi",
+      "expected": "Calculer montant et conserver preuve.",
+      "test": "600 000 × 70 % = 420 000"
+    },
+    {
+      "id": "RM-RET-03",
+      "category": "I",
+      "trigger": "Réservation base",
+      "inputs": "Encaissement, base déjà consommée",
+      "expected": "Empêcher double consommation, verrouiller agrégat.",
+      "test": "Deux demandes sur même base : refus seconde"
+    },
+    {
+      "id": "RM-RET-04",
+      "category": "R",
+      "trigger": "Création obligation",
+      "inputs": "Date de référence, délai, calendrier",
+      "expected": "Calculer échéance de rétrocession.",
+      "test": "Délai fictif modifiable"
+    },
+    {
+      "id": "RM-RET-05",
+      "category": "I",
+      "trigger": "Confirmation",
+      "inputs": "Montant confirmé, référence externe",
+      "expected": "Rapprocher sans modifier la décision approuvée.",
+      "test": "Écart : anomalie"
+    },
+    {
+      "id": "RM-RET-06",
+      "category": "R",
+      "trigger": "Nouvelle version",
+      "inputs": "Date effet, dispositions transitoires",
+      "expected": "Appliquer aux nouveaux faits selon règle ; conserver historique.",
+      "test": "70 % puis 80 % : ancien calcul inchangé"
+    },
+    {
+      "id": "RM-FX-01",
+      "category": "R",
+      "trigger": "Soumission",
+      "inputs": "Motifs, catégories, pièces, critères",
+      "expected": "Déterminer admissibilité.",
+      "test": "Motif non éligible : refus motivé"
+    },
+    {
+      "id": "RM-FX-02",
+      "category": "R",
+      "trigger": "Instruction",
+      "inputs": "Quota, période, devise, priorité",
+      "expected": "Contrôler disponibilité simulée sous verrou.",
+      "test": "Quota insuffisant : examen"
+    },
+    {
+      "id": "RM-FX-03",
+      "category": "I",
+      "trigger": "Décision",
+      "inputs": "Demandé, accordé",
+      "expected": "0 ≤ accordé ≤ demandé ; rejet ou accord partiel motivé.",
+      "test": "100 000 USD / 60 000 : reliquat 40 000"
+    },
+    {
+      "id": "RM-FX-04",
+      "category": "R",
+      "trigger": "Décision",
+      "inputs": "Durée validité, calendrier",
+      "expected": "Calculer expiration de l’accord.",
+      "test": "Accord expiré : contrôle"
+    },
+    {
+      "id": "RM-FX-05",
+      "category": "I",
+      "trigger": "Confirmation",
+      "inputs": "Référence, décision, montant",
+      "expected": "Aucun débit réel ; rapprochement simulé.",
+      "test": "Rejeu idempotent"
+    },
+    {
+      "id": "RM-CMP-01",
+      "category": "R",
+      "trigger": "Contrôle périodique",
+      "inputs": "Critères, gravité, tolérances",
+      "expected": "Détecter anomalies et créer alerte.",
+      "test": "Retard détecté"
+    },
+    {
+      "id": "RM-CMP-02",
+      "category": "I",
+      "trigger": "Création alerte",
+      "inputs": "Dossier, type, règle",
+      "expected": "Une alerte active par combinaison ; réouverture motivée.",
+      "test": "Deux exécutions : une alerte"
+    },
+    {
+      "id": "RM-CMP-03",
+      "category": "R",
+      "trigger": "Analyse",
+      "inputs": "Critères, pondérations, seuils",
+      "expected": "Calculer score explicable ; aucune sanction automatique P0.",
+      "test": "Score au seuil : décision configurée"
+    },
+    {
+      "id": "RM-RPT-01",
+      "category": "R",
+      "trigger": "Production rapport",
+      "inputs": "Période, format, échéance, champs",
+      "expected": "Générer rapport selon modèle versionné.",
+      "test": "Changement fréquence sans code"
+    },
+    {
+      "id": "RM-RPT-02",
+      "category": "I",
+      "trigger": "Agrégation",
+      "inputs": "Devise, taux daté, périmètre",
+      "expected": "Ne pas sommer des devises différentes sans conversion.",
+      "test": "EUR + USD : conversion tracée"
+    },
+    {
+      "id": "RM-INT-01",
+      "category": "I",
+      "trigger": "Réception message",
+      "inputs": "Système, référence, empreinte",
+      "expected": "Rejeu identique : résultat précédent ; contenu différent : conflit.",
+      "test": "Même clé, autre montant : refus"
+    },
+    {
+      "id": "RM-INT-02",
+      "category": "R",
+      "trigger": "Rapprochement",
+      "inputs": "Tolérance, devise, date",
+      "expected": "Classer écart selon règle.",
+      "test": "Écart au seuil : résultat explicite"
+    },
+    {
+      "id": "RM-REG-01",
+      "category": "I",
+      "trigger": "Création version",
+      "inputs": "Référence juridique, motif, périmètre, paramètres",
+      "expected": "Exiger métadonnées et validation de types.",
+      "test": "Référence manquante : refus"
+    },
+    {
+      "id": "RM-REG-02",
+      "category": "I",
+      "trigger": "Soumission",
+      "inputs": "Simulation, empreinte, conflits",
+      "expected": "Figer contenu soumis ; refuser ambiguïté.",
+      "test": "Chevauchement incompatible : blocage"
+    },
+    {
+      "id": "RM-REG-03",
+      "category": "I",
+      "trigger": "Approbation/rejet",
+      "inputs": "Maker, Checker, habilitations, empreinte",
+      "expected": "Second utilisateur distinct ; décision motivée et atomique.",
+      "test": "Auto-approbation API : refus"
+    },
+    {
+      "id": "RM-REG-04",
+      "category": "I",
+      "trigger": "Modification soumise",
+      "inputs": "Révision et empreinte",
+      "expected": "Invalider validation précédente ; nouvelle soumission.",
+      "test": "Contenu modifié : ancienne décision invalide"
+    },
+    {
+      "id": "RM-REG-05",
+      "category": "I",
+      "trigger": "Activation",
+      "inputs": "Version approuvée, date effet, empreinte",
+      "expected": "Activer seulement version approuvée inchangée ; verrouiller famille.",
+      "test": "Deux activations incompatibles : refus"
+    },
+    {
+      "id": "RM-REG-06",
+      "category": "I",
+      "trigger": "Retrait/suspension/réactivation",
+      "inputs": "Demande, motif, Checker",
+      "expected": "Même circuit que création ; aucune édition directe.",
+      "test": "Retrait sans Checker : refus"
+    },
+    {
+      "id": "RM-REG-07",
+      "category": "I",
+      "trigger": "Exécution",
+      "inputs": "Versions, entrées, résultat, moteur",
+      "expected": "Persister preuve reproductible.",
+      "test": "Rejouer ancien calcul après changement"
+    },
+    {
+      "id": "RM-REG-08",
+      "category": "I",
+      "trigger": "Absence règle requise",
+      "inputs": "Famille, contexte",
+      "expected": "Bloquer sans valeur implicite ; alerter.",
+      "test": "Aucune règle applicable : blocage"
+    },
+    {
+      "id": "RM-AUD-01",
+      "category": "I",
+      "trigger": "Toute mutation",
+      "inputs": "Acteur, objet, avant/après, motif, corrélation",
+      "expected": "Persister audit dans même transaction ; rollback si échec.",
+      "test": "Panne audit : aucune mutation"
+    },
+    {
+      "id": "RM-AUD-02",
+      "category": "I",
+      "trigger": "Refus, accès sensible, maintenance",
+      "inputs": "Identité, résultat, canal",
+      "expected": "Journaliser séparément les échecs et corréler IAM/infrastructure.",
+      "test": "Accès refusé tracé"
+    },
+    {
+      "id": "RM-AUD-03",
+      "category": "I",
+      "trigger": "Accès journal",
+      "inputs": "Rôle, périmètre, politique conservation",
+      "expected": "Interdire édition/suppression applicative ; tracer export.",
+      "test": "Admin ne peut effacer audit"
+    },
+    {
+      "id": "RM-AUD-04",
+      "category": "I",
+      "trigger": "Réinitialisation POC",
+      "inputs": "Ticket, acteur, périmètre",
+      "expected": "Conserver traces ; exclure secrets des valeurs avant/après.",
+      "test": "Reset conserve audit"
+    },
+    {
+      "id": "RM-NOT-01",
+      "category": "I",
+      "trigger": "Événement réglementaire",
+      "inputs": "Version, acteur, destinataires, modèle",
+      "expected": "Créer outbox atomiquement pour chaque événement obligatoire.",
+      "test": "Panne outbox : rollback"
+    },
+    {
+      "id": "RM-NOT-02",
+      "category": "O",
+      "trigger": "Envoi email",
+      "inputs": "Rôles destinataires, modèle, retries",
+      "expected": "SMTP test, destinataires contrôlés ; suivi des tentatives.",
+      "test": "SMTP indisponible : reprise"
+    },
+    {
+      "id": "RM-NOT-03",
+      "category": "I",
+      "trigger": "Configuration notification",
+      "inputs": "Politique, modèle, destinataires",
+      "expected": "Ne pas neutraliser événements obligatoires ; audit et double validation si sensible.",
+      "test": "Désactivation obligatoire refusée"
+    }
+  ]
+}

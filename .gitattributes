@@ -1,2 +1,10 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Normalize source files to LF and keep reference media binary.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
+*.cmd text eol=crlf
+*.csv text eol=crlf
+.mvn/wrapper/*.properties text eol=crlf
