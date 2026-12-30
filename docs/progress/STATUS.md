@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-007 — Migrations Flyway
+
+- Date : 2026-12-30
+- Branche : `feat/SIG-007-migrations`, basée sur le commit local SIG-006 `8580c5b` ; aucun push
+- Ticket / statut : SIG-007 / DONE (V001 et V002 appliquées et validées sur PostgreSQL 18.7 vierge)
+- Dépendances : SIG-002 (ADR-0002 acceptée) et SIG-005 (Compose local validé)
+- Fichiers modifiés : `sigec-backend/pom.xml`, `sigec-backend/src/main/resources/db/migration/V001__initial_schema.sql`, `V002__technical_constraints_and_privileges.sql`, `sigec-backend/src/test/java/com/sigec/database/FlywayMigrationTest.java`, `sigec-database/README.md`, ce journal
+- Décisions : V001 reprend le SQL de conception du document 06 ; V002 ajoute trois contraintes techniques, protège davantage les preuves contre UPDATE/DELETE/TRUNCATE, crée deux rôles NOLOGIN distincts (`sigec_runtime`, `sigec_audit_reader`) et limite les écritures runtime. Le compte de migration doit disposer de CREATEROLE ; comptes de connexion et secrets restent hors Git
+- Commandes et résultats : résolution autorisée de Flyway 12.11.0, pilote PostgreSQL et Testcontainers 2.0.5 ; `mvn -o verify` avec JDK 21 et Docker Desktop : BUILD SUCCESS, 10 tests, zéro échec ; Testcontainers sur PostgreSQL 18.7 : V001 puis V002 exécutées chacune une fois, `flyway validate` réussi, précision `numeric(24,8)` et `numeric(30,12)` vérifiée, contraintes et privilèges contrôlés, INSERT audit autorisé au runtime, UPDATE/TRUNCATE/DDL refusés. Deux premières exécutions du test ont échoué sur des assertions de test (format booléen JDBC puis TRUNCATE bloqué d'abord par une FK) ; assertions corrigées et suite finale verte
+- Tests non exécutés : RLS et FK composites de périmètre, DB-02 complet d'aller-retour décimal, Maker-Checker métier, rollback atomique audit/outbox, données de démonstration, restauration et déploiement
+- Limites : les rôles sont NOLOGIN et doivent être associés à des comptes provisionnés hors migration ; V002 ne fournit pas encore l'isolation interinstitutionnelle ni les transitions réglementaires contrôlées. Aucune API ne doit être exposée sur ce seul socle. Les services Compose durables n'ont pas été migrés : les tests utilisent exclusivement une base jetable
+- Prochaine action : SIG-008 (RLS et FK de périmètre), puis intégration applicative des rôles et migrations selon le backlog
+
 ## SIG-006 — Contrats communs
 
 - Date : 2026-12-30
