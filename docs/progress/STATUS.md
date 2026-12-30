@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-006 — Contrats communs
+
+- Date : 2026-12-30
+- Branche : `feat/SIG-006-contrats-communs`, basée sur le commit local SIG-005 `7c7e106` ; aucun push
+- Ticket / statut : SIG-006 / DONE (contrats communs et tests HTTP/unitaires implémentés)
+- Dépendance : SIG-003 validé ; SIG-005 isolé dans un commit local avant ce ticket
+- Fichiers modifiés : `sigec-backend/pom.xml`, composants `com.sigec.bootstrap` et `com.sigec.shared`, tests associés, `docs/contracts/README.md`, ce journal
+- Décisions : Problem Details RFC 9457 avec code et correlationId ; identifiant client borné et filtré ; pagination à base zéro, taille 1–100, tri autorisé avec critère final `id` ; montant/écart/taux en chaînes décimales validées avant conversion `BigDecimal`, sans arrondi implicite
+- Commandes et résultats : Maven 3.9.12 avec JDK 21 et dépôt `.tools/m2`, `mvn verify` après téléchargement autorisé des dépendances Spring Web MVC et validation : BUILD SUCCESS ; `mvn -o verify` : BUILD SUCCESS, 9 tests réussis (5 HTTP, 3 décimaux/pagination, 1 Modulith), zéro échec. La première invocation Maven avec un argument `-D` mal transmis par PowerShell a échoué avant compilation ; commande corrigée ensuite
+- Tests non exécutés : contrat OpenAPI complet, contrôle HTTP sur de vrais contrôleurs métier, aller-retour décimal PostgreSQL, autorisation et parcours E2E ; ces chemins dépendent des tickets applicatifs et de SIG-007
+- Limites : aucune route métier n'est créée ; les routes de sonde n'existent que dans les tests. Les futurs DTO doivent appeler la validation stricte des décimaux pour refuser les nombres JSON ; les contrôles de devise et l'arrondi versionné restent à ajouter dans les opérations métier
+- Prochaine action : traiter SIG-007 (migrations Flyway) et intégrer les contrats communs dans chaque nouveau contrôleur
+
 ## SIG-005 — Compose local
 
 - Date : 2026-12-30
