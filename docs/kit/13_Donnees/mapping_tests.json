@@ -1,0 +1,1154 @@
+[
+  {
+    "testId": "T01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Aucune donnée hors périmètre",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "T02",
+    "fixtureProfile": "test",
+    "scenario": "EXP-001",
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Dossier approuvé, audit complet",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "T03",
+    "fixtureProfile": "test",
+    "scenario": "EXP-001",
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Solde 400 000 puis 0 EUR",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "T04",
+    "fixtureProfile": "test",
+    "scenario": "EXP-001",
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "420 000 + 280 000 = 700 000 EUR, pas de double base",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "T05",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Reliquat 30 000 EUR, dépassement refusé",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "T06",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Une seule alerte active",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "T07",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Reliquat 40 000 USD, quota exact",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "T08",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Un traitement ; écart en quarantaine",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "T09",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Totaux exacts par devise et périmètre",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "T10",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Refus et une seule décision valide",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "T11",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Ancien calcul reproductible et inchangé",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "T12",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Données, IAM, documents et audit cohérents",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "T13",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Avant/après et acteur ; rollback ; journal préservé",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "T14",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Refus auto-approbation ; contenu figé ; activation datée ; retrait contrôlé",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "T15",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Outbox durable, reprise, destinataires autorisés, aucun doublon métier",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "T16",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Nouvelles opérations conformes à version ; blocage sûr",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "401",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Aucune fuite",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST03",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Auto-approbation refusée",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST04",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Refus",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST05",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Rollback intégral",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST06",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Décision conservée, retry et alerte",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST07",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Refus",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST08",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Résultat initial puis 409",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST09",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Une seule valide",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST10",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Rejet ou échappement",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST11",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Refus",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST12",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Aucune fuite",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST13",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Refus",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST14",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Uniquement ports autorisés",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST15",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Aucun secret ni critique exploitable",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST16",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "RPO/RTO et cohérence vérifiés",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST17",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Audit préservé",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST18",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Blocage",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST19",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Aucune formule active",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ST20",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Quarantaine ou idempotence",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-REF-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Refuser montant nul ou négatif et devise inconnue.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-REF-02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Exiger un taux positif approuvé et tracer sa référence.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-REF-03",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Calculer la date avec convention de report approuvée.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-ACC-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Refuser hors périmètre, même via API.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-ACC-02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Interdire auto-approbation même avec cumul de rôles.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-DOM-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Déterminer obligation de domiciliation.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-DOM-02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Bloquer ou orienter vers examen selon règle.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-DOM-03",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Calculer échéance et enregistrer version.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-DOM-04",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Unicité de référence par institution.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-DOM-05",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Acheminer vers valideurs habilités.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-DOM-06",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Réévaluer et soumettre nouvelle révision ; préserver historique.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-TRF-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Décider admissibilité et pièces.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-TRF-02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Exiger dossier approuvé si applicable.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-TRF-03",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Contrôler cumul sous verrou du dossier.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-TRF-04",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Séparer décision et règlement simulé ; idempotence.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-TRF-05",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Orienter vers niveau habilité.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-REP-01",
+    "fixtureProfile": "test",
+    "scenario": "EXP-001",
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Créer obligation selon règle.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-REP-02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Calculer échéance versionnée.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-REP-03",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Cumul des encaissements approuvés uniquement ; même devise P0.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-REP-04",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Créer alerte si condition de retard vraie.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-REP-05",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Empêcher double affectation et signaler excédent.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-RET-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Déterminer base éligible.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-RET-02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Calculer montant et conserver preuve.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-RET-03",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Empêcher double consommation, verrouiller agrégat.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-RET-04",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Calculer échéance de rétrocession.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-RET-05",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Rapprocher sans modifier la décision approuvée.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-RET-06",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Appliquer aux nouveaux faits selon règle ; conserver historique.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-FX-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Déterminer admissibilité.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-FX-02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Contrôler disponibilité simulée sous verrou.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-FX-03",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "0 ≤ accordé ≤ demandé ; rejet ou accord partiel motivé.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-FX-04",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Calculer expiration de l’accord.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-FX-05",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Aucun débit réel ; rapprochement simulé.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-CMP-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Détecter anomalies et créer alerte.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-CMP-02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Une alerte active par combinaison ; réouverture motivée.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-CMP-03",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Calculer score explicable ; aucune sanction automatique P0.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-RPT-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Générer rapport selon modèle versionné.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-RPT-02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Ne pas sommer des devises différentes sans conversion.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-INT-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Rejeu identique : résultat précédent ; contenu différent : conflit.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-INT-02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Classer écart selon règle.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-REG-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Exiger métadonnées et validation de types.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-REG-02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Figer contenu soumis ; refuser ambiguïté.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-REG-03",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Second utilisateur distinct ; décision motivée et atomique.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-REG-04",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Invalider validation précédente ; nouvelle soumission.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-REG-05",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Activer seulement version approuvée inchangée ; verrouiller famille.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-REG-06",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Même circuit que création ; aucune édition directe.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-REG-07",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Persister preuve reproductible.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-REG-08",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Bloquer sans valeur implicite ; alerter.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-AUD-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Persister audit dans même transaction ; rollback si échec.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-AUD-02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Journaliser séparément les échecs et corréler IAM/infrastructure.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-AUD-03",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Interdire édition/suppression applicative ; tracer export.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-AUD-04",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Conserver traces ; exclure secrets des valeurs avant/après.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-NOT-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Créer outbox atomiquement pour chaque événement obligatoire.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-NOT-02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "SMTP test, destinataires contrôlés ; suivi des tentatives.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-RM-NOT-03",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Ne pas neutraliser événements obligatoires ; audit et double validation si sensible.",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-101",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Périmètre serveur ; pagination et états vides",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-102",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Montant exact ; pièces selon règle ; pas de seuil local",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-103",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "ETag ; motif ; état serveur ; aucune auto-validation interdite",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-104",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Données synthétiques uniquement",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-110",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Contrôle réglementaire serveur",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-111",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "202 distinct de confirmation ; pas de double exécution",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-120",
+    "fixtureProfile": "test",
+    "scenario": "EXP-001",
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Affectation et résiduel calculés serveur",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-121",
+    "fixtureProfile": "test",
+    "scenario": "EXP-001",
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Encaissements partiels visibles ; version réglementaire",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-130",
+    "fixtureProfile": "test",
+    "scenario": "EXP-001",
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Taux non modifiable dans formulaire métier",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-131",
+    "fixtureProfile": "test",
+    "scenario": "EXP-001",
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Pas de paiement réel ; confirmation externe requise",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-140",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Quota et disponibilité évalués serveur",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-141",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Concurrence et disponibilité vérifiées serveur",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-150",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Résolution ne contourne pas une règle bloquante",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-151",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Décision unique ; vérification personne stable",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-160",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Aucun script libre",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-161",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Éditeur déclaratif ; modification brouillon à contractualiser",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-162",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Aucune mutation des opérations ; résultat non décisionnel",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-163",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Checker distinct ; retrait à approuver ; activation serveur",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-164",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Sources officielles à valider ; données POC fictives",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-170",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Lecture seule ; masquage des secrets et données non autorisées",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-171",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Accepté SMTP ne signifie pas livré ; relance auditée",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-172",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Événements obligatoires non désactivables",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-180",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Aucun taux fictif présenté comme officiel",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-181",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Hiérarchie et périmètre vérifiés",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-182",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Pas de mot de passe ; administration IAM distincte",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-190",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Upload binaire à contractualiser ; fichiers fictifs",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-191",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Payload masqué ; rejeu idempotent",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-192",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Écart non effacé ; traitement asynchrone",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "TEST-UI-193",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Téléchargement à contractualiser ; périmètre serveur",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "API-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Erreur contractuelle ; 428/412 pour If-Match",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "API-02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Ordre stable, aucune fuite",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "API-03",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Problem Details sans secret",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "PERF-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "p95 lectures < 2 s ; intégrité intacte",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "OPS-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Service restauré ; données intactes",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "OPS-02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Aucun doublon métier ; email potentiellement répété",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "DB-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Migrations reproductibles et contraintes actives",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "DB-02",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Aucun arrondi silencieux",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  },
+  {
+    "testId": "ARCH-01",
+    "fixtureProfile": "test",
+    "scenario": null,
+    "setup": "Environnement isolé, fixtures synthétiques, identité et horloge contrôlées selon scénario.",
+    "expected": "Aucune dépendance interdite",
+    "status": "NOT_RUN",
+    "note": "Fixture spécifique à implémenter si nécessaire"
+  }
+]

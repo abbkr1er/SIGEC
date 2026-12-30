@@ -1,0 +1,461 @@
+{
+  "version": "1.0",
+  "simulation_only": true,
+  "referenceDate": "2026-12-26",
+  "countries": [
+    {
+      "code": "CM",
+      "name": "Cameroun",
+      "id": "5ddd953b-2978-5e64-9e71-2d2bea3a6630"
+    },
+    {
+      "code": "CF",
+      "name": "République centrafricaine",
+      "id": "a530af2d-3274-512f-8669-43f108722197"
+    },
+    {
+      "code": "CG",
+      "name": "Congo",
+      "id": "d0825b91-49be-5473-b4b3-6b07ec1c734d"
+    },
+    {
+      "code": "GA",
+      "name": "Gabon",
+      "id": "7d16125b-075e-568c-9a12-3114be49ef7d"
+    },
+    {
+      "code": "GQ",
+      "name": "Guinée équatoriale",
+      "id": "a6812086-4cc8-5708-9fd0-ff2b5f37f91d"
+    },
+    {
+      "code": "TD",
+      "name": "Tchad",
+      "id": "2398ee64-2d83-59c4-a411-12160c471d31"
+    }
+  ],
+  "currencies": [
+    {
+      "code": "EUR",
+      "minorUnits": 2,
+      "id": "1a248c96-5b08-5bea-8355-bf5d4fbec9c7"
+    },
+    {
+      "code": "USD",
+      "minorUnits": 2,
+      "id": "85d36aca-ac41-5706-b5ec-d2a8656a29fb"
+    },
+    {
+      "code": "XAF",
+      "minorUnits": 0,
+      "id": "2ddd4c68-ffc3-527f-a470-e251ff008be9"
+    }
+  ],
+  "rates": [
+    {
+      "base": "EUR",
+      "quote": "XAF",
+      "rate": "655.957"
+    },
+    {
+      "base": "USD",
+      "quote": "XAF",
+      "rate": "600.000"
+    }
+  ],
+  "banks": [
+    {
+      "id": "353dd318-387d-5a1b-afb5-c14fe3de1067",
+      "code": "DEMO-CM-01",
+      "country": "CM",
+      "name": "Banque fictive CM 01"
+    },
+    {
+      "id": "c6ff09bf-a5b7-51ba-929b-27eda4d3fafa",
+      "code": "DEMO-CM-02",
+      "country": "CM",
+      "name": "Banque fictive CM 02"
+    },
+    {
+      "id": "0876cb9d-b744-57ae-800a-846c8562184e",
+      "code": "DEMO-CF-01",
+      "country": "CF",
+      "name": "Banque fictive CF 01"
+    },
+    {
+      "id": "23e8998d-2abe-5cd1-90bb-33fe395448cd",
+      "code": "DEMO-CF-02",
+      "country": "CF",
+      "name": "Banque fictive CF 02"
+    },
+    {
+      "id": "a52bec94-32ea-5a21-aa23-680628b8f786",
+      "code": "DEMO-CG-01",
+      "country": "CG",
+      "name": "Banque fictive CG 01"
+    },
+    {
+      "id": "ac44ae0a-b9e6-5054-ad3f-a3e494342844",
+      "code": "DEMO-CG-02",
+      "country": "CG",
+      "name": "Banque fictive CG 02"
+    },
+    {
+      "id": "d1a2c480-150b-539e-852b-c32b7d77fdac",
+      "code": "DEMO-GA-01",
+      "country": "GA",
+      "name": "Banque fictive GA 01"
+    },
+    {
+      "id": "8832ec8a-a613-529d-b4f0-759899df4cff",
+      "code": "DEMO-GA-02",
+      "country": "GA",
+      "name": "Banque fictive GA 02"
+    },
+    {
+      "id": "bbfa615f-cd4b-517b-8337-d62b375f9aa0",
+      "code": "DEMO-GQ-01",
+      "country": "GQ",
+      "name": "Banque fictive GQ 01"
+    },
+    {
+      "id": "aab67a75-0ec6-53bb-8494-a87076d37690",
+      "code": "DEMO-GQ-02",
+      "country": "GQ",
+      "name": "Banque fictive GQ 02"
+    },
+    {
+      "id": "c69b3236-d0ba-5bda-b642-3d1dabefb26d",
+      "code": "DEMO-TD-01",
+      "country": "TD",
+      "name": "Banque fictive TD 01"
+    },
+    {
+      "id": "e00a9ca5-6c17-59bb-a5e8-a47a56a1c4f3",
+      "code": "DEMO-TD-02",
+      "country": "TD",
+      "name": "Banque fictive TD 02"
+    }
+  ],
+  "users": [
+    {
+      "personId": "64d2f00c-e83e-5509-98e7-a247afe28ebf",
+      "username": "demo-cm-01-bank_maker",
+      "email": "demo-cm-01-bank_maker@example.invalid",
+      "role": "BANK_MAKER",
+      "institution": "DEMO-CM-01"
+    },
+    {
+      "personId": "dc8386ea-c7fd-5e85-8191-de5b68841856",
+      "username": "demo-cm-01-bank_checker",
+      "email": "demo-cm-01-bank_checker@example.invalid",
+      "role": "BANK_CHECKER",
+      "institution": "DEMO-CM-01"
+    },
+    {
+      "personId": "b96ad205-75fd-5816-8cdf-34eca5d207ad",
+      "username": "demo-cm-02-bank_maker",
+      "email": "demo-cm-02-bank_maker@example.invalid",
+      "role": "BANK_MAKER",
+      "institution": "DEMO-CM-02"
+    },
+    {
+      "personId": "9d41fd8b-8a45-5374-a786-782d197fa86a",
+      "username": "demo-cm-02-bank_checker",
+      "email": "demo-cm-02-bank_checker@example.invalid",
+      "role": "BANK_CHECKER",
+      "institution": "DEMO-CM-02"
+    },
+    {
+      "personId": "aed2bc47-59af-528d-a8dc-68a8d9f65a73",
+      "username": "demo-cf-01-bank_maker",
+      "email": "demo-cf-01-bank_maker@example.invalid",
+      "role": "BANK_MAKER",
+      "institution": "DEMO-CF-01"
+    },
+    {
+      "personId": "b6babac8-afb9-5a9f-9a09-f82e2835ae9e",
+      "username": "demo-cf-01-bank_checker",
+      "email": "demo-cf-01-bank_checker@example.invalid",
+      "role": "BANK_CHECKER",
+      "institution": "DEMO-CF-01"
+    },
+    {
+      "personId": "b5b58262-4e63-59d4-8222-7444ee7ce2ac",
+      "username": "demo-cf-02-bank_maker",
+      "email": "demo-cf-02-bank_maker@example.invalid",
+      "role": "BANK_MAKER",
+      "institution": "DEMO-CF-02"
+    },
+    {
+      "personId": "e5c95c32-b246-5e79-b24a-eb6ce252a511",
+      "username": "demo-cf-02-bank_checker",
+      "email": "demo-cf-02-bank_checker@example.invalid",
+      "role": "BANK_CHECKER",
+      "institution": "DEMO-CF-02"
+    },
+    {
+      "personId": "53498f59-7430-510e-9ba6-dd9936f8aea2",
+      "username": "demo-cg-01-bank_maker",
+      "email": "demo-cg-01-bank_maker@example.invalid",
+      "role": "BANK_MAKER",
+      "institution": "DEMO-CG-01"
+    },
+    {
+      "personId": "87b255cb-cae6-573e-ac97-dc6cb2919577",
+      "username": "demo-cg-01-bank_checker",
+      "email": "demo-cg-01-bank_checker@example.invalid",
+      "role": "BANK_CHECKER",
+      "institution": "DEMO-CG-01"
+    },
+    {
+      "personId": "d5f87495-bc90-5580-8a39-78101b378be8",
+      "username": "demo-cg-02-bank_maker",
+      "email": "demo-cg-02-bank_maker@example.invalid",
+      "role": "BANK_MAKER",
+      "institution": "DEMO-CG-02"
+    },
+    {
+      "personId": "a613bb2f-8a90-56c5-a9ae-c58fc45dbf79",
+      "username": "demo-cg-02-bank_checker",
+      "email": "demo-cg-02-bank_checker@example.invalid",
+      "role": "BANK_CHECKER",
+      "institution": "DEMO-CG-02"
+    },
+    {
+      "personId": "c0927685-6fae-57b4-b88c-3e389177e9ea",
+      "username": "demo-ga-01-bank_maker",
+      "email": "demo-ga-01-bank_maker@example.invalid",
+      "role": "BANK_MAKER",
+      "institution": "DEMO-GA-01"
+    },
+    {
+      "personId": "47a2bf80-08c8-5b4a-ad42-d29bea557af9",
+      "username": "demo-ga-01-bank_checker",
+      "email": "demo-ga-01-bank_checker@example.invalid",
+      "role": "BANK_CHECKER",
+      "institution": "DEMO-GA-01"
+    },
+    {
+      "personId": "cd81a3b3-9b09-5337-9977-17eb001fef20",
+      "username": "demo-ga-02-bank_maker",
+      "email": "demo-ga-02-bank_maker@example.invalid",
+      "role": "BANK_MAKER",
+      "institution": "DEMO-GA-02"
+    },
+    {
+      "personId": "1f5171ad-6f27-52fe-a605-08b2a37381e5",
+      "username": "demo-ga-02-bank_checker",
+      "email": "demo-ga-02-bank_checker@example.invalid",
+      "role": "BANK_CHECKER",
+      "institution": "DEMO-GA-02"
+    },
+    {
+      "personId": "04dbfd0d-030e-5bd8-abad-05fb648c570a",
+      "username": "demo-gq-01-bank_maker",
+      "email": "demo-gq-01-bank_maker@example.invalid",
+      "role": "BANK_MAKER",
+      "institution": "DEMO-GQ-01"
+    },
+    {
+      "personId": "581a2880-f8be-585d-b45b-231ad77455c4",
+      "username": "demo-gq-01-bank_checker",
+      "email": "demo-gq-01-bank_checker@example.invalid",
+      "role": "BANK_CHECKER",
+      "institution": "DEMO-GQ-01"
+    },
+    {
+      "personId": "a6617329-17d1-5aa1-832c-172d5f3a01e2",
+      "username": "demo-gq-02-bank_maker",
+      "email": "demo-gq-02-bank_maker@example.invalid",
+      "role": "BANK_MAKER",
+      "institution": "DEMO-GQ-02"
+    },
+    {
+      "personId": "e054a0e4-f0d2-53d5-9f66-56edded8f145",
+      "username": "demo-gq-02-bank_checker",
+      "email": "demo-gq-02-bank_checker@example.invalid",
+      "role": "BANK_CHECKER",
+      "institution": "DEMO-GQ-02"
+    },
+    {
+      "personId": "11409571-5a3c-52ef-93ea-5ae9495ba267",
+      "username": "demo-td-01-bank_maker",
+      "email": "demo-td-01-bank_maker@example.invalid",
+      "role": "BANK_MAKER",
+      "institution": "DEMO-TD-01"
+    },
+    {
+      "personId": "d15f3fa1-5e47-5c4f-9161-d5a9a2f31359",
+      "username": "demo-td-01-bank_checker",
+      "email": "demo-td-01-bank_checker@example.invalid",
+      "role": "BANK_CHECKER",
+      "institution": "DEMO-TD-01"
+    },
+    {
+      "personId": "0cf717a1-c490-571d-9e33-d44a0354fff2",
+      "username": "demo-td-02-bank_maker",
+      "email": "demo-td-02-bank_maker@example.invalid",
+      "role": "BANK_MAKER",
+      "institution": "DEMO-TD-02"
+    },
+    {
+      "personId": "9e679bdc-bee4-57b5-9074-332c219acf4b",
+      "username": "demo-td-02-bank_checker",
+      "email": "demo-td-02-bank_checker@example.invalid",
+      "role": "BANK_CHECKER",
+      "institution": "DEMO-TD-02"
+    },
+    {
+      "personId": "6a9d508b-01c6-5beb-8125-42f6bff8628b",
+      "username": "demo-regulatory_maker",
+      "email": "demo-regulatory_maker@example.invalid",
+      "role": "REGULATORY_MAKER",
+      "institution": null
+    },
+    {
+      "personId": "f89c7d14-370a-56f2-81f5-7638f52b72aa",
+      "username": "demo-regulatory_checker",
+      "email": "demo-regulatory_checker@example.invalid",
+      "role": "REGULATORY_CHECKER",
+      "institution": null
+    },
+    {
+      "personId": "07277cb3-25b9-5427-9849-4b4cd9fad9d7",
+      "username": "demo-regional_supervisor",
+      "email": "demo-regional_supervisor@example.invalid",
+      "role": "REGIONAL_SUPERVISOR",
+      "institution": null
+    },
+    {
+      "personId": "175c0140-2eb7-50cf-b3e0-dec303a5ee68",
+      "username": "demo-auditor",
+      "email": "demo-auditor@example.invalid",
+      "role": "AUDITOR",
+      "institution": null
+    },
+    {
+      "personId": "2af58dea-1fcc-56d4-951f-b506de193b4f",
+      "username": "demo-admin",
+      "email": "demo-admin@example.invalid",
+      "role": "ADMIN",
+      "institution": null
+    },
+    {
+      "personId": "ed556359-b79a-597e-84f0-aeb851000f2a",
+      "username": "demo-ops",
+      "email": "demo-ops@example.invalid",
+      "role": "OPS",
+      "institution": null
+    },
+    {
+      "personId": "e7715c38-6ef2-57f3-901f-27f7e62bdb00",
+      "username": "demo-review-cm",
+      "email": "demo-review-cm@example.invalid",
+      "role": "NATIONAL_REVIEWER",
+      "country": "CM"
+    },
+    {
+      "personId": "2dcbd3ba-4e3d-5c0f-b92d-7d613cdac79d",
+      "username": "demo-review-cf",
+      "email": "demo-review-cf@example.invalid",
+      "role": "NATIONAL_REVIEWER",
+      "country": "CF"
+    },
+    {
+      "personId": "88f9a2a0-c322-5aeb-bb8c-10085b299622",
+      "username": "demo-review-cg",
+      "email": "demo-review-cg@example.invalid",
+      "role": "NATIONAL_REVIEWER",
+      "country": "CG"
+    },
+    {
+      "personId": "9e3287e0-0752-5ae3-82c5-91e2042a09cd",
+      "username": "demo-review-ga",
+      "email": "demo-review-ga@example.invalid",
+      "role": "NATIONAL_REVIEWER",
+      "country": "GA"
+    },
+    {
+      "personId": "b637b576-a2ad-5100-82c1-e39ba185cdf1",
+      "username": "demo-review-gq",
+      "email": "demo-review-gq@example.invalid",
+      "role": "NATIONAL_REVIEWER",
+      "country": "GQ"
+    },
+    {
+      "personId": "72c5a5b1-3504-5b93-8b71-da59c28eb904",
+      "username": "demo-review-td",
+      "email": "demo-review-td@example.invalid",
+      "role": "NATIONAL_REVIEWER",
+      "country": "TD"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "EXP-001",
+      "institution": "DEMO-TD-01",
+      "type": "EXPORT",
+      "currency": "EUR",
+      "amount": "1000000.00",
+      "receipts": [
+        "600000.00",
+        "400000.00"
+      ],
+      "expectedRetrocession": [
+        "420000.00",
+        "280000.00"
+      ],
+      "expectedBalance": "0.00"
+    },
+    {
+      "id": "IMP-001",
+      "institution": "DEMO-CM-01",
+      "type": "IMPORT",
+      "currency": "USD",
+      "amount": "50000.00",
+      "expected": "REVIEW"
+    },
+    {
+      "id": "EXP-002",
+      "institution": "DEMO-GA-01",
+      "type": "EXPORT",
+      "currency": "EUR",
+      "amount": "80000.00",
+      "receipts": [],
+      "expected": "OVERDUE"
+    },
+    {
+      "id": "TRF-001",
+      "institution": "DEMO-CG-01",
+      "type": "TRANSFER",
+      "currency": "EUR",
+      "amount": "12000.00",
+      "documents": [],
+      "expected": "BLOCK"
+    },
+    {
+      "id": "FX-001",
+      "institution": "DEMO-CF-01",
+      "type": "ALLOCATION",
+      "currency": "EUR",
+      "amount": "25000.00",
+      "expected": "REVIEW"
+    }
+  ],
+  "ruleExamples": [
+    {
+      "code": "DEMO-RETRO",
+      "version": 1,
+      "rate": "0.70",
+      "effectiveFrom": "2026-01-01"
+    },
+    {
+      "code": "DEMO-RETRO",
+      "version": 2,
+      "rate": "0.80",
+      "effectiveFrom": "2027-01-01",
+      "status": "DRAFT"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# Données locales et secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Sorties de build et dépendances
+target/
+node_modules/
+.angular/
+dist/
+coverage/
+*.log
+.tools/
+
+# Données et volumes locaux
+*.dump
+*.backup
+volumes/
+
+# Archive source déjà extraite
+SIGEC_POC_Development_Kit_v1.16.zip

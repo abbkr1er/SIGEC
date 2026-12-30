@@ -1,0 +1,53 @@
+{
+  "simulation_only": true,
+  "bankCBS": [
+    {
+      "messageId": "0e695a5a-fc41-5d47-a85c-5a658f78e50c",
+      "externalReference": "DEMO-CBS-1",
+      "dossier": "EXP-001",
+      "currency": "EUR",
+      "amount": "600000.00",
+      "receivedDate": "2026-12-10"
+    },
+    {
+      "messageId": "0ca7767e-eab8-5318-80eb-f7be607b27bc",
+      "externalReference": "DEMO-CBS-2",
+      "dossier": "EXP-001",
+      "currency": "EUR",
+      "amount": "400000.00",
+      "receivedDate": "2026-12-20"
+    }
+  ],
+  "duplicate": {
+    "messageId": "0e695a5a-fc41-5d47-a85c-5a658f78e50c",
+    "externalReference": "DEMO-CBS-1",
+    "dossier": "EXP-001",
+    "currency": "EUR",
+    "amount": "600000.00",
+    "receivedDate": "2026-12-10"
+  },
+  "conflict": {
+    "messageId": "0e695a5a-fc41-5d47-a85c-5a658f78e50c",
+    "externalReference": "DEMO-CBS-1",
+    "dossier": "EXP-001",
+    "currency": "EUR",
+    "amount": "600001.00",
+    "receivedDate": "2026-12-10"
+  },
+  "customs": [
+    {
+      "externalReference": "DEMO-CUSTOMS-001",
+      "dossier": "EXP-001",
+      "declaredAmount": "1000000.00",
+      "currency": "EUR"
+    }
+  ],
+  "settlement": [
+    {
+      "externalReference": "DEMO-SETTLE-001",
+      "dossier": "EXP-001",
+      "amount": "420000.00",
+      "currency": "EUR"
+    }
+  ]
+}
