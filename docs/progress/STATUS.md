@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-005 — Compose local
+
+- Date : 2026-12-30
+- Branche : `feat/SIG-005-compose-local` (commit local, sans push)
+- Ticket / statut : SIG-005 / DONE (quatre services privés démarrés avec healthchecks, aucun port publié et aucun secret versionné)
+- Dépendance : SIG-003 validé et fusionné dans `main`
+- Fichiers modifiés : `compose.yaml`, `.env.example`, `.gitignore`, `sigec-infrastructure/README.md`, `README.md`, ce journal
+- Décisions : quatre services privés (PostgreSQL métier, PostgreSQL IAM, Keycloak, Mailpit), réseaux Docker internes, aucun port publié, trois secrets par fichiers locaux ignorés par Git ; images versionnées et épinglées par digest. Digests : PostgreSQL `sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc`, Keycloak `sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165`, Mailpit `sha256:5921fa3c3f0a34eb000a89ac8279d1f9d711e486a9a8fd094f7db5a1920256ab`
+- Commandes et résultats : Docker Desktop démarré ; `docker compose pull` : code 0 ; `docker compose config --quiet` : code 0 ; `docker compose up -d --wait --wait-timeout 240 --pull never` : code 0 après épinglage par digest ; `docker compose ps --format json` : `postgres`, `keycloak-db`, `keycloak`, `mailpit` tous `healthy`, tous les `PublishedPort` à zéro ; `psql SELECT current_database()` : `sigec` et `keycloak` ; requêtes HTTP sur le réseau privé : Mailpit API v1.27.5 et découverte OIDC `http://keycloak:8080/realms/master` répondent ; `git check-ignore .secrets/postgres-password` : chemin ignoré ; trois secrets locaux aléatoires de 64 caractères, absents de Git ; `git diff --check` : code 0
+- Tests non exécutés : flux OIDC applicatif, envoi SMTP par outbox, migrations Flyway, backend/frontend et tests métier ; composants hors périmètre de ce socle
+- Limites : le backend, le frontend, Nginx, les simulateurs, le realm et les migrations ne sont pas encore implémentés ; le Compose fournit seulement les dépendances privées du développement local. Les comptes propriétaires PostgreSQL locaux ne doivent pas être utilisés comme rôles runtime applicatifs ; leur séparation relève de SIG-007. Le hostname HTTP de Keycloak est interne à cette configuration locale, sans publication sur l'hôte
+- Prochaine action : SIG-006 (contrats communs), puis SIG-007 (migrations et rôles DB distincts) selon le backlog ; construire les images applicatives, le proxy et les simulateurs dans leurs tickets respectifs
+
 ## SIG-004 — Pipeline CI
 
 - Date : 2026-12-30

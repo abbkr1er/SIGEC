@@ -7,6 +7,7 @@ Projet précontractuel de démonstration sur données exclusivement fictives. Au
 - Spécifications : [`docs/kit/00_Guide.md`](docs/kit/00_Guide.md)
 - Décisions : [`docs/adr`](docs/adr)
 - Avancement : [`docs/progress/STATUS.md`](docs/progress/STATUS.md)
+- Compose local : [`sigec-infrastructure/README.md`](sigec-infrastructure/README.md)
 - Règles de développement : [`AGENTS.md`](AGENTS.md)
 
 ## Socle retenu

@@ -1,0 +1,115 @@
+name: sigec-local
+
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc}
+    environment:
+      POSTGRES_DB: sigec
+      POSTGRES_USER: sigec_owner
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    networks:
+      - data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sigec_owner -d sigec"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+    mem_limit: 768m
+
+  keycloak-db:
+    image: ${POSTGRES_IMAGE:-postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc}
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak_owner
+      POSTGRES_PASSWORD_FILE: /run/secrets/keycloak_db_password
+    secrets:
+      - keycloak_db_password
+    volumes:
+      - keycloak_data:/var/lib/postgresql
+    networks:
+      - identity_data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak_owner -d keycloak"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+    mem_limit: 768m
+
+  keycloak:
+    image: ${KEYCLOAK_IMAGE:-quay.io/keycloak/keycloak:26.8.4@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165}
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - >-
+        export KC_DB_PASSWORD="$$(cat /run/secrets/keycloak_db_password)"
+        KC_BOOTSTRAP_ADMIN_PASSWORD="$$(cat /run/secrets/keycloak_admin_password)";
+        exec /opt/keycloak/bin/kc.sh start
+        --http-enabled=true
+        --hostname=http://keycloak:8080
+        --health-enabled=true
+    environment:
+      KC_DB: postgres
+      KC_DB_URL_HOST: keycloak-db
+      KC_DB_URL_DATABASE: keycloak
+      KC_DB_USERNAME: keycloak_owner
+      KC_BOOTSTRAP_ADMIN_USERNAME: sigec-local-admin
+    secrets:
+      - keycloak_db_password
+      - keycloak_admin_password
+    depends_on:
+      keycloak-db:
+        condition: service_healthy
+    networks:
+      - app
+      - identity_data
+    healthcheck:
+      test: ["CMD", "/bin/bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/9000; printf 'GET /health/ready HTTP/1.0\r\n\r\n' >&3; grep -q '200 OK' <&3"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+    restart: unless-stopped
+    mem_limit: 1536m
+
+  mailpit:
+    image: ${MAILPIT_IMAGE:-axllent/mailpit:v1.27.5@sha256:5921fa3c3f0a34eb000a89ac8279d1f9d711e486a9a8fd094f7db5a1920256ab}
+    environment:
+      MP_SMTP_BIND_ADDR: 0.0.0.0:1025
+      MP_UI_BIND_ADDR: 0.0.0.0:8025
+    networks:
+      - app
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8025/api/v1/info"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    restart: unless-stopped
+    mem_limit: 256m
+
+networks:
+  app:
+    internal: true
+  data:
+    internal: true
+  identity_data:
+    internal: true
+
+volumes:
+  postgres_data:
+  keycloak_data:
+
+secrets:
+  postgres_password:
+    file: ./.secrets/postgres-password
+  keycloak_db_password:
+    file: ./.secrets/keycloak-db-password
+  keycloak_admin_password:
+    file: ./.secrets/keycloak-admin-password
