@@ -33,7 +33,7 @@ class JdbcReferenceCatalogTest {
                     database.getPassword()).target("007").load();
             assertEquals(7, previous.migrate().migrationsExecuted);
             Flyway current = Flyway.configure().dataSource(database.getJdbcUrl(), database.getUsername(),
-                    database.getPassword()).load();
+                    database.getPassword()).target("008").load();
             assertEquals(1, current.migrate().migrationsExecuted);
             current.validate();
 

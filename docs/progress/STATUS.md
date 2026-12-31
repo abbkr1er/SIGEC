@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-020 — Résolution temporelle
+
+- Date : 2026-12-31
+- Branche : `feat/SIG-020-resolution-temporelle`, basée sur le commit local SIG-019 `336f827` ; aucun push
+- Ticket / statut : SIG-020 / REVIEW (résolveur, lecture JDBC et migration testés ; revue humaine, CI et intégration transactionnelle métier encore requises)
+- Dépendance : SIG-019 disponible localement
+- Fichiers modifiés : V009, `RuleVersionResolver`, `JdbcRuleVersionCatalog`, exception et tests, adaptation du test SIG-017 pour borner Flyway à V008, `docs/regulatory/SIG-020.md`, `sigec-database/README.md`, ce journal
+- Décisions : date métier choisie selon `reference_date_kind` approuvé, sans défaut pour les anciennes lignes ; instant de connaissance distinct ; approbation et activation avec empreinte concordante ; période `[début, fin)` ; portées explicites ; priorité numérique la plus grande, égalité et absence bloquantes ; aucune hiérarchie déduite de la géographie
+- Commandes et résultats : tests ciblés avec JDK 21, Maven 3.9.12, dépôt local hors ligne et PostgreSQL 18.7 jetable : code 0, sept tests réussis ; V001–V008 appliquées puis V009 sur base existante, `flyway validate` réussi. Première suite complète : échec d'une assertion SIG-017 qui comptait V008 et V009 ensemble ; test borné à V008 comme prévu par son périmètre. Seconde suite `mvn -o -q verify` : code 0, 35 tests normaux, zéro échec. Après ajout du refus d'une activation antérieure à son approbation, test PostgreSQL ciblé relancé : code 0, un test réussi ; `git diff --check` : code 0
+- Tests non exécutés : T16 via interface, concurrence réelle activation/décision métier, cumul des contrôles indépendants, revue humaine et CI distante
+- Limites : le rôle `sigec_runtime` n'a pas de lecture réglementaire ; le lecteur attend une connexion autorisée de SIG-021. Le mode de cumul des contrôles indépendants n'est pas encore modélisé : une égalité bloque par prudence. Le futur service métier doit revalider le choix avant commit et conserver l'ID de version. Les anciennes versions sans type de date métier bloquent tant qu'elles ne sont pas examinées
+- Prochaine action : revue et CI de SIG-020, puis SIG-021 (cycle Maker-Checker et intégration du lecteur). Aucun push sans accord. Une nouvelle session de conversation n'est pas nécessaire
+
 ## SIG-019 — Modèle déclaratif typé
 
 - Date : 2026-12-31
