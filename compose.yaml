@@ -54,6 +54,7 @@ services:
         --http-enabled=true
         --hostname=http://keycloak:8080
         --health-enabled=true
+        --import-realm
     environment:
       KC_DB: postgres
       KC_DB_URL_HOST: keycloak-db
@@ -63,6 +64,8 @@ services:
     secrets:
       - keycloak_db_password
       - keycloak_admin_password
+    volumes:
+      - ./sigec-infrastructure/keycloak/sigec-poc-realm.json:/opt/keycloak/data/import/sigec-poc-realm.json:ro
     depends_on:
       keycloak-db:
         condition: service_healthy

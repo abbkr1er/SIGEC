@@ -5,7 +5,7 @@
   "scripts": {
     "start": "ng serve",
     "build": "ng build",
-    "test:shell": "node --experimental-strip-types --test tests/navigation.test.mjs"
+    "test:shell": "node --experimental-strip-types --test tests/navigation.test.mjs tests/oidc-flow.test.mjs"
   },
   "dependencies": {
     "@angular/cdk": "22.3.2",

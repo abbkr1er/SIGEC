@@ -1,0 +1,22 @@
+# Local browser test only: expose Keycloak on loopback, never on a public interface.
+services:
+  keycloak:
+    command:
+      - >-
+        export KC_DB_PASSWORD="$$(cat /run/secrets/keycloak_db_password)"
+        KC_BOOTSTRAP_ADMIN_PASSWORD="$$(cat /run/secrets/keycloak_admin_password)";
+        exec /opt/keycloak/bin/kc.sh start
+        --http-enabled=true
+        --hostname=http://127.0.0.1:8080
+        --health-enabled=true
+        --import-realm
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks:
+      - app
+      - identity_data
+      - oidc_loopback
+
+networks:
+  oidc_loopback:
+    driver: bridge

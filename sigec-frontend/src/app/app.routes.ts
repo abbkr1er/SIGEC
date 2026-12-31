@@ -23,6 +23,7 @@ export const routes: Routes = [
     data: { section: item.section },
   })),
   { path: 'help', component: MessagePage, data: { kind: 'help' } },
+  { path: 'auth/callback', component: MessagePage, data: { kind: 'unavailable' } },
   { path: 'access-denied', component: MessagePage, data: { kind: 'denied' } },
   { path: 'unavailable', component: MessagePage, data: { kind: 'unavailable' } },
   { path: '**', component: MessagePage, data: { kind: 'not-found' } },

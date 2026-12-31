@@ -1,7 +1,8 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { navigationFor } from './core/navigation';
+import { OidcSession } from './core/oidc-session';
 import { ShellSessionStore } from './core/shell-session';
 import { UiLanguage } from './core/ui-language';
 import { ErrorPanel, LoadingPanel } from './shared/state-panels';
@@ -27,7 +28,7 @@ import { ErrorPanel, LoadingPanel } from './shared/state-panels';
             [attr.aria-label]="language.text().language">
             {{ language.code().toUpperCase() }} <span aria-hidden="true">⌄</span>
           </button>
-          @if (readySession()) {
+          @if (readySession() || oidc.authenticated()) {
             <button mat-button type="button" class="logout-button" (click)="logout()">
               {{ language.text().logout }}
             </button>
@@ -73,6 +74,16 @@ import { ErrorPanel, LoadingPanel } from './shared/state-panels';
             <app-error-panel [title]="language.text().errorTitle"
               [message]="language.text().errorMessage"
               [retryLabel]="language.text().retry" (retry)="reload()" />
+            @if (oidc.authenticated()) {
+              <p class="auth-note" role="status">{{ language.text().identityPending }}</p>
+            } @else {
+              <div class="auth-actions"><button mat-flat-button type="button" (click)="login()">
+                {{ language.text().signIn }}
+              </button></div>
+            }
+            @if (authError()) {
+              <p class="auth-note" role="alert">{{ language.text().signInError }}</p>
+            }
           } @else {
             <router-outlet />
           }
@@ -83,9 +94,12 @@ import { ErrorPanel, LoadingPanel } from './shared/state-panels';
 })
 export class App implements OnInit {
   readonly language = inject(UiLanguage);
+  readonly oidc = inject(OidcSession);
   private readonly store = inject(ShellSessionStore);
+  private readonly router = inject(Router);
   readonly menuOpen = signal(false);
   readonly showHelp = signal(false);
+  readonly authError = signal(false);
   readonly readySession = computed(() => {
     const state = this.store.state();
     return state.kind === 'ready' ? state.session : null;
@@ -106,7 +120,13 @@ export class App implements OnInit {
   });
 
   ngOnInit(): void {
-    this.reload();
+    if (location.pathname === '/auth/callback') {
+      void this.oidc.completeCallback()
+        .catch(() => { this.oidc.clear(); this.authError.set(true); })
+        .finally(() => { void this.router.navigateByUrl('/').then(() => this.reload()); });
+    } else {
+      this.reload();
+    }
   }
 
   reload(): void {
@@ -114,6 +134,11 @@ export class App implements OnInit {
   }
 
   logout(): void {
-    void this.store.logout();
+    void this.store.logout().then(() => this.oidc.signOut());
+  }
+
+  login(): void {
+    this.authError.set(false);
+    void this.oidc.signIn().catch(() => this.authError.set(true));
   }
 }

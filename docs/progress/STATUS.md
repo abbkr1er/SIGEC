@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-013 — Keycloak OIDC
+
+- Date : 2026-12-31
+- Branche : `feat/SIG-013-keycloak-oidc`, basée sur le commit local SIG-012 `5589236` ; aucun push
+- Ticket / statut : SIG-013 / REVIEW (implémentation et tests locaux terminés ; revue humaine et CI distante encore requises par la Definition of Done du document 14)
+- Dépendance : SIG-005 validé ; Keycloak 26.8.4 et ses services de base sains sur le poste local
+- Fichiers modifiés : import du realm et profil Compose OIDC local, configuration et test Spring Security, flux OIDC Angular et tests, documentation IAM/infrastructure/frontend, CI frontend et ce journal
+- Décisions : realm `sigec-poc` sans compte ni secret versionné ; client Angular public en Code Flow avec PKCE S256, redirection locale exacte, implicit et direct grant désactivés ; formulaire mot de passe puis OTP tous deux requis et enrôlement TOTP par défaut ; access token cinq minutes, inactivité quinze minutes, session maximale huit heures. Le navigateur ne conserve que le vérificateur PKCE, `state` et `nonce` temporairement dans `sessionStorage` ; jetons uniquement en mémoire et effacés à expiration/déconnexion ; aucun refresh silencieux. L'API stateless exige un access token RS256 pour `/api/**` et vérifie JWKS, issuer exact, audience `sigec-api`, expiration et `nbf`. Les droits métier et le périmètre restent refusés tant que SIG-014 n'a pas fourni les capacités serveur.
+- Commandes et résultats : téléchargement Maven Spring Security autorisé ; `docker compose -f compose.yaml -f compose.oidc-local.yaml up -d --wait --pull never keycloak` : Keycloak sain, realm importé ; découverte OIDC : issuer local exact ; administration Keycloak : flux mot de passe/OTP `REQUIRED`, `CONFIGURE_TOTP` par défaut, client public, PKCE S256 et mapper audience présents. `mvn -o -q verify` avec JDK 21, Maven 3.9.12 et Docker Desktop : code 0, 18 tests réussis dont HTTP JWT valide et refus absent, malformé, mauvaise signature, issuer/audience erronés, expiré et prématuré ; build Angular avec Node 24.24.0 : code 0 ; test frontend : 6 tests réussis (navigation, parité FR/EN, PKCE, claims et état du callback).
+- Tests non exécutés : revue humaine, CI distante, essai navigateur interactif avec un utilisateur TOTP, révocation et rotation JWKS, parcours de réauthentification et E2E. Une tentative de contrôle HTTP de la page d'autorisation PKCE a expiré sans résultat exploitable ; la configuration PKCE effective a été lue via l'API d'administration Keycloak.
+- Limites : l'import du realm ne modifie pas un realm existant ; le profil Compose OIDC publie Keycloak sur `127.0.0.1:8080` pour essais locaux seulement, tandis que le Compose de base garde ses ports privés. Le frontend affiche encore l'état sans habilitations après retour OIDC, car l'association personne/compte et les capacités serveur sont prévues par SIG-014. Les URL HTTPS, origines et redirections de déploiement restent à définir avant toute exposition.
+- Prochaine action : revue et CI de SIG-013, puis SIG-014 (identité et permissions) ; aucun push sans accord. Une nouvelle session de conversation n'est pas nécessaire.
+
 ## SIG-012 — Shell Angular
 
 - Date : 2026-12-31

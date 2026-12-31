@@ -112,6 +112,8 @@ a { color: inherit; }
 .error-panel { border-left: 4px solid #b42318; }
 .error-panel .state-symbol { background: #fff0ee; color: #b42318; }
 .error-panel button { background: #245b91 !important; color: #fff !important; }
+.auth-actions, .auth-note { max-width: 690px; margin: -8px auto 24px; text-align: center; }
+.auth-actions button { background: #245b91 !important; color: #fff !important; }
 .text-link { color: #245b91; font-weight: 700; text-decoration: none; }
 mat-progress-bar { max-width: 300px; }
 
