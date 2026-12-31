@@ -109,4 +109,24 @@ public final class JdbcIdentityPermissions implements IdentityPermissions {
             throw new IllegalStateException("Institution scope unavailable", exception);
         }
     }
+
+    @Override
+    public void requireRegulatoryApprover(IdentitySnapshot identity, UUID requestId) {
+        if (identity == null || identity.personId() == null || requestId == null
+                || !identity.hasPermission("APPROVE", "reg.change_request")) {
+            throw new AccessDeniedException("Regulatory approval denied");
+        }
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement query = connection.prepareStatement(
+                        "SELECT maker_id FROM reg.change_request WHERE id = ? AND status = 'SUBMITTED'")) {
+            query.setObject(1, requestId);
+            try (ResultSet row = query.executeQuery()) {
+                if (!row.next() || identity.personId().equals(row.getObject(1, UUID.class))) {
+                    throw new AccessDeniedException("Regulatory approval denied");
+                }
+            }
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Regulatory request unavailable", exception);
+        }
+    }
 }

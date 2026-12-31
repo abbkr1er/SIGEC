@@ -179,6 +179,11 @@ class OidcSecurityConfigurationTest {
                         String resource, UUID institutionId) {
                     return false;
                 }
+
+                @Override
+                public void requireRegulatoryApprover(IdentitySnapshot identity, UUID requestId) {
+                    throw new org.springframework.security.access.AccessDeniedException("Fixture denies approval");
+                }
             };
         }
     }

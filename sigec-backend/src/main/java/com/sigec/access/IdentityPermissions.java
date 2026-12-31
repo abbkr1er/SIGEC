@@ -7,4 +7,6 @@ public interface IdentityPermissions {
 
     boolean permitsInstitution(IdentitySnapshot identity, String action, String resource,
             UUID institutionId);
+
+    void requireRegulatoryApprover(IdentitySnapshot identity, UUID requestId);
 }

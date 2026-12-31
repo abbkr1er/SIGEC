@@ -30,7 +30,7 @@ class JdbcIdentityPermissionsTest {
                     database.getPassword()).target("005").load();
             assertEquals(5, previous.migrate().migrationsExecuted);
             Flyway current = Flyway.configure().dataSource(database.getJdbcUrl(), database.getUsername(),
-                    database.getPassword()).load();
+                    database.getPassword()).target("006").load();
             assertEquals(1, current.migrate().migrationsExecuted);
             current.validate();
 

@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-015 — Séparation des tâches
+
+- Date : 2026-12-31
+- Branche : `feat/SIG-015-separation-taches`, basée sur le commit local SIG-014 `bf99254` ; aucun push
+- Ticket / statut : SIG-015 / REVIEW (implémentation et tests locaux terminés ; revue humaine et CI distante requises)
+- Dépendance : SIG-014 disponible localement
+- Fichiers modifiés : migration V007, contrôle d'approbation dans le lecteur IAM, tests PostgreSQL et documentation ; test SIG-014 borné à V006
+- Décisions : l'approbation exige la permission explicite `APPROVE` sur `reg.change_request` ; `ADMIN` n'a pas de passe-droit. L'auteur est lu depuis la demande soumise en base et comparé au `person_id` du Checker vérifié. V007 limite la lecture réglementaire du rôle IAM à trois colonnes et rend `maker_id` immuable ; le trigger de décision V001 reste la défense en base.
+- Commandes et résultats : `mvn -o -q verify` avec JDK 21, Maven 3.9.12 et Docker Desktop : code 0, 21 tests, zéro échec. V006 puis V007 appliquées et validées sur PostgreSQL 18.7 jetable ; second compte de la même personne et `ADMIN` technique refusés, tiers habilité accepté, insertion SQL directe du Maker refusée, substitution de Maker refusée, lecteur IAM sans insertion de décision ; `git diff --check` code 0.
+- Tests non exécutés : revue humaine, CI distante et T14 de bout en bout avec soumission, approbation HTTP, activation, audit et outbox. Aucun endpoint réglementaire de décision n'est ouvert par SIG-015.
+- Limites : le futur service SIG-021 doit intégrer le contrôle dans sa transaction, fixer le `checker_id` depuis l'identité vérifiée, vérifier le périmètre réglementaire et assurer l'audit et l'outbox atomiques. Le contrôle seul ne constitue pas le cycle réglementaire complet.
+- Prochaine action : revue et CI de SIG-015, puis SIG-016 (accès croisé) ; aucun push sans accord. Une nouvelle session de conversation n'est pas nécessaire.
+
 ## SIG-014 — Identité et permissions
 
 - Date : 2026-12-31
