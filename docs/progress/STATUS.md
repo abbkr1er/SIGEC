@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-012 — Shell Angular
+
+- Date : 2026-12-31
+- Branche : `feat/SIG-012-shell-angular`, basée sur le commit local SIG-011 `d7c6f7c` ; aucun push
+- Ticket / statut : SIG-012 / REVIEW (shell et tests locaux terminés ; revue humaine et CI encore requises par la Definition of Done du document 14)
+- Dépendances : SIG-003 et SIG-006 disponibles localement
+- Fichiers modifiés : shell, navigation, routes, états communs et traductions du frontend, tests de navigation, job frontend CI, documentation de l'interface et ce journal
+- Décisions : bandeau « Démonstration — données fictives » permanent ; quatre espaces de travail ; menu et gardes de routes calculés par intersection du profil affiché et des sections autorisées par une source de session fiable ; un profil seul ne donne aucun accès. Sans source de session raccordée, chargement puis erreur avec nouvel essai, sans navigation de section. Les routes métier restent des emplacements vides ; la source de session et la déconnexion réelles relèvent des tickets IAM. Les autorisations effectives resteront contrôlées par le serveur.
+- Commandes et résultats : Angular CLI 22.3.2 lancé directement avec Node 24.24.0 : build réussi, bundle généré ; `node --experimental-strip-types --test tests/navigation.test.mjs` : 3 tests réussis (aucun droit par profil seul, intersection profil/capacités, parité FR/EN). Le job CI frontend exécute désormais `npm run test:shell` avant le build.
+- Tests non exécutés : CI distante, revue humaine, contrôle visuel dans le navigateur, parcours OIDC, intégration de capacités réelles et tests E2E. Le navigateur intégré n'a pas pu joindre le serveur local sur `127.0.0.1:4200` (délai d'attente).
+- Limites : aucune API d'identité/capacités ni session OIDC n'est encore définie ou raccordée ; le shell affiche donc l'état d'erreur en exécution normale. Les garde-routes sont une aide d'interface et ne protègent pas les ressources serveur. Le contenu métier et les permissions côté serveur relèvent de tickets ultérieurs.
+- Prochaine action : revue et CI de SIG-012, puis SIG-013 (Keycloak OIDC) selon le backlog ; aucun push sans accord. Une nouvelle session de conversation n'est pas nécessaire.
+
 ## SIG-011 — Outbox et SMTP
 
 - Date : 2026-12-31

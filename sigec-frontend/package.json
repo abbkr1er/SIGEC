@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "start": "ng serve",
-    "build": "ng build"
+    "build": "ng build",
+    "test:shell": "node --experimental-strip-types --test tests/navigation.test.mjs"
   },
   "dependencies": {
     "@angular/cdk": "22.3.2",

@@ -1,8 +1,137 @@
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
+:root {
+  font-family: Inter, Roboto, "Segoe UI", Arial, sans-serif;
+  color: #172b43;
+  background: #f4f6fa;
+  font-synthesis: none;
 }
 
-main {
-  padding: 2rem;
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, a { font: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #c49a43; outline-offset: 3px; }
+
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  top: -80px;
+  left: 16px;
+  padding: 12px 16px;
+  background: #fff;
+  border-radius: 6px;
+  color: #142d4e;
+}
+.skip-link:focus { top: 12px; }
+
+.demo-banner {
+  padding: 9px 16px;
+  background: #fff2d7;
+  border-bottom: 1px solid #e6c87c;
+  color: #5a3e0d;
+  text-align: center;
+  font-size: .86rem;
+  font-weight: 800;
+  letter-spacing: .025em;
+}
+
+.app-frame { min-height: calc(100vh - 37px); }
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 78px;
+  padding: 12px 32px;
+  background: #fff;
+  border-bottom: 1px solid #dce4ed;
+}
+.brand { display: inline-flex; align-items: center; gap: 13px; text-decoration: none; min-width: 0; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 11px;
+  background: #142d4e;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  box-shadow: inset -6px -5px 0 #245b91;
+}
+.brand-name { display: grid; gap: 2px; min-width: 0; }
+.brand-name strong { color: #142d4e; font-size: 1.1rem; letter-spacing: .13em; }
+.brand-name small { color: #52667d; font-size: .73rem; white-space: nowrap; }
+.topbar-actions { display: flex; align-items: center; gap: 16px; }
+.header-link { border: 0; background: transparent; color: #245b91; font-weight: 700; text-decoration: none; cursor: pointer; }
+.header-link:hover, .text-link:hover { text-decoration: underline; }
+.help-panel { padding: 14px 32px; border-bottom: 1px solid #dce4ed; background: #fff; color: #52667d; line-height: 1.5; }
+.language-button, .logout-button { color: #245b91 !important; font-weight: 700 !important; }
+
+.scope-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 40px;
+  padding: 10px 32px;
+  background: #eaf0f6;
+  border-bottom: 1px solid #d9e2ec;
+}
+.scope-bar div { display: flex; align-items: baseline; gap: 9px; min-width: 0; }
+.scope-bar span { color: #5b7087; font-size: .8rem; }
+.scope-bar strong { color: #142d4e; font-size: .85rem; overflow-wrap: anywhere; }
+
+.shell-body { display: flex; min-height: calc(100vh - 120px); }
+.sidebar { width: 228px; flex: none; padding: 30px 14px; background: #142d4e; color: #e8eef5; }
+.sidebar-heading { margin: 0 16px 16px; color: #b5c6da; font-size: .73rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+.sidebar nav { display: grid; gap: 4px; }
+.sidebar a { display: block; padding: 11px 16px; border-radius: 8px; text-decoration: none; font-size: .9rem; font-weight: 600; }
+.sidebar a:hover, .sidebar a.active { background: #245b91; color: #fff; }
+.sidebar a.active { box-shadow: inset 3px 0 0 #d8b361; }
+.mobile-menu { display: none; }
+.content { width: 100%; min-width: 0; padding: 34px clamp(18px, 4vw, 64px) 64px; }
+
+.breadcrumbs { display: flex; gap: 10px; align-items: center; margin-bottom: 32px; color: #59718b; font-size: .84rem; }
+.breadcrumbs a { color: #245b91; text-decoration: none; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.page-header { max-width: 760px; margin-bottom: 28px; }
+.page-header h1 { margin: 0 0 10px; color: #142d4e; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.2; }
+.page-header p:last-child { margin: 0; color: #52667d; line-height: 1.6; }
+.eyebrow { margin: 0 0 8px; color: #245b91; font-size: .75rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.workspace-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; max-width: 960px; }
+.workspace-card { position: relative; display: grid; gap: 20px; min-height: 132px; padding: 22px; border: 1px solid #dae3ed; border-radius: 8px; background: #fff; text-decoration: none; box-shadow: 0 5px 18px #142d4e0a; }
+.workspace-card:hover { border-color: #245b91; box-shadow: 0 8px 24px #142d4e16; }
+.workspace-card strong { color: #142d4e; }
+.card-mark { display: block; width: 24px; height: 4px; border-radius: 2px; background: #c49a43; }
+.card-arrow { position: absolute; right: 20px; bottom: 18px; color: #245b91; font-size: 1.3rem; }
+
+.state-panel { max-width: 690px; margin: 24px auto; padding: clamp(24px, 5vw, 52px); border: 1px solid #dae3ed; border-radius: 8px; background: #fff; box-shadow: 0 9px 28px #142d4e0b; }
+.state-panel h1, .state-panel h2 { margin: 18px 0 8px; color: #142d4e; font-size: clamp(1.45rem, 2.5vw, 1.9rem); }
+.state-panel p { margin: 0 0 24px; color: #52667d; line-height: 1.6; }
+.state-symbol { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; background: #eaf0f6; color: #245b91; font-size: 1.5rem; font-weight: 800; }
+.error-panel { border-left: 4px solid #b42318; }
+.error-panel .state-symbol { background: #fff0ee; color: #b42318; }
+.error-panel button { background: #245b91 !important; color: #fff !important; }
+.text-link { color: #245b91; font-weight: 700; text-decoration: none; }
+mat-progress-bar { max-width: 300px; }
+
+@media (max-width: 760px) {
+  .topbar { padding: 12px 18px; }
+  .help-panel { padding: 14px 18px; }
+  .brand-name small { display: none; }
+  .topbar-actions { gap: 5px; }
+  .scope-bar { gap: 7px 20px; padding: 10px 18px; }
+  .shell-body { display: block; }
+  .mobile-menu { display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 18px; border: 0; border-bottom: 1px solid #dce4ed; background: #fff; color: #142d4e; font-weight: 700; cursor: pointer; }
+  .sidebar { display: none; width: 100%; padding: 16px; }
+  .sidebar.open { display: block; }
+  .content { padding: 26px 18px 48px; }
+  .breadcrumbs { margin-bottom: 24px; }
+}
+
+@media (max-width: 380px) {
+  .brand-name strong { font-size: .94rem; }
+  .topbar { gap: 8px; }
+  .header-link { font-size: .82rem; }
+  .language-button { min-width: 44px !important; padding: 0 4px !important; }
 }

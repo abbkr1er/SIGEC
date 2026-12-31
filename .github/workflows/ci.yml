@@ -45,6 +45,8 @@ jobs:
           cache-dependency-path: sigec-frontend/package-lock.json
       - name: Install locked dependencies
         run: npm ci
+      - name: Test shell navigation
+        run: npm run test:shell
       - name: Build Angular
         run: npm run build
       - name: Audit npm dependencies
