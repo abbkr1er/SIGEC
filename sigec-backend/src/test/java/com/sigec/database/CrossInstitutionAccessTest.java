@@ -26,7 +26,7 @@ class CrossInstitutionAccessTest {
                 .withPassword(UUID.randomUUID().toString())) {
             database.start();
             Flyway flyway = Flyway.configure().dataSource(database.getJdbcUrl(), database.getUsername(),
-                    database.getPassword()).load();
+                    database.getPassword()).target("007").load();
             assertEquals(7, flyway.migrate().migrationsExecuted);
             flyway.validate();
 

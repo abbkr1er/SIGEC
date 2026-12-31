@@ -30,7 +30,7 @@ class RegulatorySeparationOfDutiesTest {
                     database.getPassword()).target("006").load();
             assertEquals(6, previous.migrate().migrationsExecuted);
             Flyway current = Flyway.configure().dataSource(database.getJdbcUrl(), database.getUsername(),
-                    database.getPassword()).load();
+                    database.getPassword()).target("007").load();
             assertEquals(1, current.migrate().migrationsExecuted);
             current.validate();
 

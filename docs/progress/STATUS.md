@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-017 — Pays, devises, taux et calendriers
+
+- Date : 2026-12-31
+- Branche : `feat/SIG-017-referentiels`, basée sur le commit local SIG-016 `6d665c3` ; aucun push
+- Ticket / statut : SIG-017 / REVIEW (implémentation et tests locaux terminés ; revue humaine et CI distante requises)
+- Dépendance : SIG-007 disponible localement
+- Fichiers modifiés : migration V008, lecteur de taux et calendrier, test de fixtures PostgreSQL, documentation et ce journal ; tests SIG-015/016 bornés à V007
+- Décisions : `seed_reference.sql` reste limité aux bases de démonstration et test ; six pays et trois devises sont chargés de façon répétable. Un seul taux actif par paire dirigée et date exacte ; pas d'inversion ni de prolongement implicites. Le lecteur emploie `BigDecimal` et exige une version de calendrier par UUID avec chaque jour explicitement défini, sans présumer de jours fériés officiels ou de convention de report.
+- Commandes et résultats : test ciblé SIG-017 code 0 ; V007 puis V008 appliquées et validées sur PostgreSQL 18.7 jetable ; `mvn -o -q verify` avec JDK 21, Maven 3.9.12 et Docker Desktop : code 0, 23 tests, zéro échec. Test : six pays, trois devises et douze banques fictives après double chargement, taux à date exacte et précision 12 décimales, doublon actif refusé, deux versions de calendrier et dates absentes refusées ; `git diff --check` code 0.
+- Tests non exécutés : revue humaine, CI distante, API de consultation/administration et parcours métier exploitant les taux et calendriers.
+- Limites : aucun taux réglementaire officiel ou jour férié officiel n'est chargé ; les taux et jours de test sont synthétiques. Aucun endpoint d'écriture ni chargement de taux/calendriers en production. Les futures mutations doivent intégrer audit, habilitations et, selon le cas, Maker-Checker et outbox.
+- Prochaine action : revue et CI de SIG-017, puis SIG-018 (institutions et comptes fictifs) ; aucun push sans accord. Une nouvelle session de conversation n'est pas nécessaire.
+
 ## SIG-016 — Tests accès croisé
 
 - Date : 2026-12-31
