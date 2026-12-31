@@ -1,0 +1,12 @@
+# Temporary loopback access for the SIG-018 Flyway demo bootstrap only.
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:55432:5432"
+    networks:
+      - data
+      - demo_loopback
+
+networks:
+  demo_loopback:
+    driver: bridge

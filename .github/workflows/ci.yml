@@ -57,6 +57,8 @@ jobs:
         run: npm ci
       - name: Test shell navigation and OIDC
         run: npm run test:shell
+      - name: Test fictitious identity fixture and MFA policy
+        run: node --test ../sigec-tests/identity-fixture.test.mjs
       - name: Build Angular
         run: npm run build
       - name: Audit npm dependencies

@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-018 — Institutions et comptes fictifs
+
+- Date : 2026-12-31
+- Branche : `feat/SIG-018-identites-fictives`, basée sur le commit local SIG-017 `edf6f96` ; aucun push
+- Ticket / statut : SIG-018 / REVIEW (provisionnement local et tests terminés ; revue humaine, CI distante et enrôlement TOTP interactif encore requis)
+- Dépendances : SIG-014 et SIG-017 disponibles localement
+- Fichiers modifiés : chargeur Keycloak Node, script PowerShell de démonstration, accès PostgreSQL temporaire sur boucle locale, bootstrap Flyway ciblé, tests des fixtures/MFA, job CI, documentation et ce journal. Les secrets et mappings générés restent sous `.secrets/`, hors Git.
+- Décisions : 36 subjects OIDC réels du realm local sont associés aux 36 `personId` stables du kit dans `sigec_demo`. Chaque nouveau compte a un mot de passe temporaire aléatoire distinct et exige `UPDATE_PASSWORD` puis `CONFIGURE_TOTP`. Aucun rôle du JSON ne crée de droit métier implicite : zéro habilitation active. `sigec_demo` est distinct de la base métier `sigec`. Le port PostgreSQL local n'est ouvert que pendant Flyway et le chargement.
+- Commandes et résultats : premier provisionnement Keycloak : 36 comptes créés ; réexécution : 36 vérifiés, zéro création. `provision-demo-local.ps1` code 0, Flyway V001–V008 validées, six pays, douze banques, 36 personnes, 36 comptes et zéro habilitation après réexécutions ; 36 fichiers de mots de passe, 36 empreintes distinctes. ACL de `.secrets/` et des 38 fichiers générés : aucun droit de lecture `CodexSandboxUsers` ; port PostgreSQL refermé (`5432/tcp` sans liaison hôte). `node --test sigec-tests/identity-fixture.test.mjs` : deux tests réussis. `mvn -o -q verify` avec JDK 21, Maven 3.9.12 et Docker Desktop : code 0, 23 tests normaux, zéro échec ; test ciblé `LocalDemoBootstrap` réussi séparément. `git diff --check` code 0.
+- Tests non exécutés : CI distante, revue humaine, connexion navigateur avec changement du mot de passe et enrôlement TOTP, T01 HTTP et habilitations métier.
+- Limites : les comptes provisionnés ne disposent volontairement d'aucune permission API. Le chargement initial est une fixture locale, pas un service de mutation IAM audité ; les modifications futures devront suivre une politique explicite avec audit. Aucune preuve de MFA effectivement enrôlé ni de connexion utilisateur n'est revendiquée. Les identités restent exclusivement fictives et locales.
+- Prochaine action : revue et CI de SIG-018, puis SIG-019 ; planifier l'attribution auditée des habilitations avant les parcours métier. Aucun push sans accord. Une nouvelle session de conversation n'est pas nécessaire.
+
 ## SIG-017 — Pays, devises, taux et calendriers
 
 - Date : 2026-12-31
