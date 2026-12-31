@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-010 — Audit transactionnel
+
+- Date : 2026-12-31
+- Branche : `feat/SIG-010-audit-transactionnel`, basée sur le commit local SIG-009 `98fec10` ; aucun push
+- Ticket / statut : SIG-010 / REVIEW (implémentation et tests locaux terminés ; revue humaine et CI encore requises par la Definition of Done du document 14)
+- Dépendances : SIG-007 et SIG-009 disponibles localement
+- Fichiers modifiés : `AuditedCommandAction`, `AuditUnavailableException`, mapping HTTP et tests, `docs/audit/README.md`, `docs/contracts/README.md`, ce journal ; aucune nouvelle migration
+- Décisions : l'action auditée écrit l'événement et les détails avant/après sur la connexion du runner idempotent ; l'échec d'audit devient `503 AUDIT_UNAVAILABLE` sans message SQL et annule mutation et clé. Les protections append-only de V001/V002 et le périmètre RLS de V003 restent en vigueur. Le composant exige des détails de changement pour toute mutation réussie ; les projections masquées et les motifs sensibles sont la responsabilité des futurs adaptateurs métier
+- Commandes et résultats : `mvn -o verify` avec JDK 21, Maven 3.9.12, dépôt local et Docker Desktop : BUILD SUCCESS, 15 tests, zéro échec. Testcontainers PostgreSQL 18.7 : audit avant/après et identité vérifiés ; droit d'insertion du détail retiré temporairement : mutation, événement et clé d'idempotence absents après rollback, puis même clé réussit après rétablissement ; UPDATE/DELETE/TRUNCATE interdits au runtime, UPDATE refusé au propriétaire par trigger ; HTTP 503 et détail générique vérifiés. Un premier `verify` a échoué parce que Docker Desktop était arrêté ; après démarrage local, les deux exécutions complètes suivantes ont réussi (14 puis 15 tests)
+- Tests non exécutés : revue humaine, CI distante, E2E T13, intégration avec routes métier et IAM, journal séparé des refus, ancrage indépendant et reset audité
+- Limites : les valeurs avant/après fournies par les futurs adaptateurs doivent être sélectionnées et masquées selon une liste autorisée ; aucun contrôle générique ne peut deviner la sensibilité d'un champ. Aucune route métier n'est ouverte et les événements IAM/OS externes ne sont pas atomiques avec la base métier
+- Prochaine action : revue et CI de SIG-010, puis SIG-011 (outbox et SMTP de test), sans push tant que non autorisé
+
 ## SIG-009 — Transactions et concurrence
 
 - Date : 2026-12-30

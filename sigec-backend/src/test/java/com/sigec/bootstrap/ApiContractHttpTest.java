@@ -1,5 +1,6 @@
 package com.sigec.bootstrap;
 
+import com.sigec.audit.AuditUnavailableException;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -15,6 +16,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import java.util.Map;
 import java.util.Set;
+import java.sql.SQLException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
@@ -97,8 +99,21 @@ class ApiContractHttpTest {
                 .andExpect(jsonPath("$.code").value("STALE_VERSION"));
     }
 
+    @Test
+    void auditFailureDoesNotExposeSqlDetails() throws Exception {
+        mvc.perform(post("/api/v1/contract-probe/audit-failure"))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.code").value("AUDIT_UNAVAILABLE"))
+                .andExpect(jsonPath("$.detail").value("La commande n'a pas été enregistrée."));
+    }
+
     @RestController
     static class ContractProbe {
+        @PostMapping("/api/v1/contract-probe/audit-failure")
+        void auditFailure() {
+            throw new AuditUnavailableException(new SQLException("private database detail"));
+        }
+
         @PostMapping("/api/v1/contract-probe/conflict")
         void conflict() {
             throw new IdempotencyConflictException();

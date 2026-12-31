@@ -1,5 +1,6 @@
 package com.sigec.bootstrap;
 
+import com.sigec.audit.AuditUnavailableException;
 import com.sigec.shared.InvalidDecimalException;
 import com.sigec.shared.InvalidPageException;
 import com.sigec.shared.IdempotencyConflictException;
@@ -46,6 +47,12 @@ public class ApiProblemHandler {
     public ResponseEntity<ProblemDetail> staleVersion(HttpServletRequest request) {
         return problem(request, HttpStatus.PRECONDITION_FAILED, "STALE_VERSION", "Version obsolète",
                 "La ressource a été modifiée depuis sa lecture.");
+    }
+
+    @ExceptionHandler(AuditUnavailableException.class)
+    public ResponseEntity<ProblemDetail> auditUnavailable(HttpServletRequest request) {
+        return problem(request, HttpStatus.SERVICE_UNAVAILABLE, "AUDIT_UNAVAILABLE", "Audit indisponible",
+                "La commande n'a pas été enregistrée.");
     }
 
     private ResponseEntity<ProblemDetail> problem(HttpServletRequest request, HttpStatus status,

@@ -8,3 +8,5 @@ Les composants communs du backend suivent le document 08 et ADR-0002 :
 - `DecimalValues` refuse les nombres JSON et n'accepte que les chaînes décimales exactes : montant non négatif jusqu'à 16 chiffres entiers et 8 décimales, écart signé aux mêmes bornes, taux strictement positif jusqu'à 18 chiffres entiers et 12 décimales. Aucun arrondi n'est effectué. `jsonString` conserve une sortie en chaîne.
 
 Les contrôleurs métiers futurs doivent utiliser ces composants à l'entrée et à la sortie. Les routes `contract-probe` n'existent que dans les tests ; ce ticket n'ouvre aucune API métier. Les règles de devise, d'arrondi versionné, d'autorisation et de persistance seront intégrées par leurs tickets dédiés.
+
+SIG-010 ajoute l'erreur `503 AUDIT_UNAVAILABLE` lorsque l'écriture de l'audit obligatoire échoue. Le détail SQL n'est jamais renvoyé au client ; la transaction est annulée avant la réponse. La route de test correspondante reste réservée aux tests.
