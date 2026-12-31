@@ -253,7 +253,7 @@ public final class RegulatoryChangeService {
         }
     }
 
-    private static void requireScope(Connection connection, UUID versionId, IdentitySnapshot actor)
+    static void requireScope(Connection connection, UUID versionId, IdentitySnapshot actor)
             throws SQLException {
         try (PreparedStatement query = connection.prepareStatement("""
                 SELECT s.country_id,s.institution_id,i.country_id AS institution_country

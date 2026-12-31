@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-022 — Simulation et notifications réglementaires
+
+- Date : 2026-12-31
+- Branche : `feat/SIG-022-simulation-notifications`, basée sur le commit local SIG-021 `c52aacd` ; aucun push
+- Ticket / statut : SIG-022 / REVIEW (noyau de simulation et destinataires réglementaires testés ; API, interface, CI et recettes de bout en bout encore requises)
+- Dépendances : SIG-011 et SIG-021 disponibles localement
+- Fichiers modifiés : V011, `DeclarativeRuleCalculator`, `RegulatorySimulationService`, `JdbcRegulatoryRecipientPlan`, tests unitaires et PostgreSQL/Mailpit, documentation réglementaire, notification et base, ce journal
+- Décisions : simulation de deux versions de la même règle sur des faits fictifs identiques ; aucune mutation des exécutions historiques ; refus de calcul non exact ou hors capacité ; simulation `PASS` liée à l'empreinte du brouillon et auditée atomiquement ; destinataires SMTP issus des politiques, rôles, habilitations et portées actifs ; adresses de test `example.test` ; échec de la transition sans destinataire ; SMTP après commit avec reprise par outbox
+- Commandes et résultats : test unitaire du calculateur : 3 tests réussis ; test intégré SIG-022 : PostgreSQL 18.7 et Mailpit v1.27.5 jetables, V001–V010 puis V011 appliquées et validées, un test réussi, y compris 70/80 fictif, historique inchangé, simulation bloquée, isolation des destinataires, soumission/approbation/activation/rejet, panne et reprise SMTP ; `mvn -o -q verify` avec JDK 21 et dépôt local : code 0, 40 tests normaux, zéro échec ; test intégré relancé après le scénario de rejet : code 0 ; `git diff --check` : code 0
+- Tests non exécutés : T15/T16 via interface et API, CI distante, revue humaine, révocation IAM concurrente et annuaire opérationnel
+- Limites : aucune route de simulation ou administration n'est ouverte ; les faits fictifs doivent être garantis par le futur adaptateur. Les tables génériques de notification interne ne sont pas alimentées par ce parcours ; `notify.outbox` porte la preuve SMTP. Le planificateur d'activation durable et la coordination IAM/transaction réglementaire restent nécessaires avant mise en service. L'acceptation Mailpit n'atteste pas la lecture du courriel
+- Prochaine action : revue et CI de SIG-022, puis ticket suivant du backlog. Aucun push sans accord. Une nouvelle session de conversation n'est pas nécessaire
+
 ## SIG-021 — Cycle Maker-Checker réglementaire
 
 - Date : 2026-12-31
