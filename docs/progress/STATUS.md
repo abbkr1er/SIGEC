@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-019 — Modèle déclaratif typé
+
+- Date : 2026-12-31
+- Branche : `feat/SIG-019-modele-declaratif`, basée sur le commit local SIG-018 `3530e6e` ; aucun push
+- Ticket / statut : SIG-019 / REVIEW (validateur et tests unitaires terminés ; revue humaine, CI et intégration au cycle réglementaire encore requises)
+- Dépendances : SIG-007 et SIG-017 disponibles localement
+- Fichiers modifiés : `RuleDefinitionValidator`, exception et tests, `docs/regulatory/SIG-019.md`, ce journal
+- Décisions : JSON de version 1 à champs stricts ; faits et devises fournis côté serveur ; types, unités, références et arités contrôlés ; formules et exemptions bornées ; détection des contradictions simples ; aucune exécution de script, mutation ou valeur réglementaire codée
+- Commandes et résultats : test ciblé `RuleDefinitionValidatorTest` avec JDK 21, Maven 3.9.12 et dépôt local hors ligne : code 0, cinq tests réussis ; `mvn -o -q verify` avec Docker Desktop et PostgreSQL 18.7 jetable : code 0, 28 tests normaux, zéro échec ; après un resserrement des types de `MUL`/`DIV`, test ciblé relancé : code 0, cinq tests réussis ; `git diff --check` : code 0
+- Tests non exécutés : T16 via interface, ST18 de bout en bout, revue humaine, CI distante, simulation et activation de version
+- Limites : pas encore de service d'écriture réglementaire ni de moteur d'évaluation ; le futur moteur devra contrôler son temps et son nombre d'opérations en exécution. L'analyse des contradictions reste partielle pour `OR`, `NOT` et les expressions calculées. La résolution temporelle et de portée relève de SIG-020 ; Maker-Checker et audit de SIG-021. Aucune règle n'est activée par ce ticket
+- Prochaine action : revue et CI de SIG-019, puis SIG-020. Aucun push sans accord. Une nouvelle session de conversation n'est pas nécessaire
+
 ## SIG-018 — Institutions et comptes fictifs
 
 - Date : 2026-12-31
