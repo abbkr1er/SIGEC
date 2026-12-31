@@ -62,8 +62,12 @@ class JdbcIdentityPermissionsTest {
                 String openDossiers = permission(sql, "UI_DOSSIERS", "OPEN", "ui.section.dossiers");
                 String openOverview = permission(sql, "UI_OVERVIEW", "OPEN", "ui.section.overview");
                 String readDossiers = permission(sql, "READ_DOSSIERS", "READ", "dom.domiciliation");
+                String exportDossiers = permission(sql, "EXPORT_DOSSIERS", "EXPORT", "dom.domiciliation");
+                String updateDossiers = permission(sql, "UPDATE_DOSSIERS", "UPDATE", "dom.domiciliation");
                 rolePermission(sql, bankRole, openDossiers);
                 rolePermission(sql, bankRole, readDossiers);
+                rolePermission(sql, bankRole, exportDossiers);
+                rolePermission(sql, bankRole, updateDossiers);
                 rolePermission(sql, nationalRole, openOverview);
                 rolePermission(sql, nationalRole, readDossiers);
                 String bankScope = value(sql, "INSERT INTO access.scope(kind,institution_id) "
@@ -85,6 +89,10 @@ class JdbcIdentityPermissionsTest {
                 assertTrue(authorizer.permitsInstitution(first, "READ", "dom.domiciliation", UUID.fromString(bankA)));
                 assertFalse(authorizer.permitsInstitution(first, "READ", "dom.domiciliation", UUID.fromString(bankB)));
                 assertFalse(authorizer.permitsInstitution(first, "READ", "dom.domiciliation", UUID.fromString(bankC)));
+                assertTrue(authorizer.permitsInstitution(first, "EXPORT", "dom.domiciliation", UUID.fromString(bankA)));
+                assertFalse(authorizer.permitsInstitution(first, "EXPORT", "dom.domiciliation", UUID.fromString(bankB)));
+                assertTrue(authorizer.permitsInstitution(first, "UPDATE", "dom.domiciliation", UUID.fromString(bankA)));
+                assertFalse(authorizer.permitsInstitution(first, "UPDATE", "dom.domiciliation", UUID.fromString(bankB)));
                 assertFalse(authorizer.permitsInstitution(first, "DELETE", "dom.domiciliation", UUID.fromString(bankA)));
 
                 IdentitySnapshot nation = authorizer.resolve(ISSUER, "sub-national");

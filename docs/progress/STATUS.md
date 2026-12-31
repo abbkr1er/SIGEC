@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-016 — Tests accès croisé
+
+- Date : 2026-12-31
+- Branche : `feat/SIG-016-acces-croise`, basée sur le commit local SIG-015 `b7b9269` ; aucun push
+- Ticket / statut : SIG-016 / BLOCKED pour acceptation (tests locaux IAM/RLS réalisés ; routes HTTP métier absentes et CI distante non exécutée)
+- Dépendances : SIG-014 et SIG-015 disponibles localement
+- Fichiers modifiés : test PostgreSQL `CrossInstitutionAccessTest`, assertions IAM pour `READ`/`EXPORT`/`UPDATE`, résumé de preuve CI, documentation et ce journal
+- Décisions : tester avec deux banques d'un même pays sous le rôle non propriétaire `sigec_runtime`, y compris `COPY` CSV et connexion réutilisée. Le test SQL est distingué de la recette HTTP ST02/T01 ; aucune route fictive n'est introduite pour simuler cette recette.
+- Commandes et résultats : test ciblé SIG-016 code 0 ; `mvn -o -q verify` avec JDK 21, Maven 3.9.12 et Docker Desktop : code 0, 22 tests, zéro échec. V001–V007 appliquées et validées sur PostgreSQL 18.7 jetable. Liste, page, détail par ID, CSV, document et mutations refusent les données de l'autre banque ; sans contexte aucune ligne, changement de contexte sans fuite ; `git diff --check` code 0. Le rapport local `CrossInstitutionAccessTest` indique 1 test, zéro échec.
+- Tests non exécutés : CI distante, revue humaine, HTTP 404/403 par objet, exports applicatifs, téléchargement de fichiers et T01/ST02 de bout en bout.
+- Limites : aucun endpoint métier correspondant n'existe ; l'acceptation complète de SIG-016 exige ces routes, leur contrôle d'objet et les tests HTTP associés. Les portées pays sur plusieurs banques nécessitent un contexte RLS transactionnel adapté.
+- Prochaine action : ouvrir les tickets métier qui ajoutent ces routes, puis reprendre ST02/T01 et la CI distante ; SIG-017 peut avancer indépendamment. Aucun push sans accord. Une nouvelle session de conversation n'est pas nécessaire.
+
 ## SIG-015 — Séparation des tâches
 
 - Date : 2026-12-31

@@ -26,6 +26,16 @@ jobs:
           cache: maven
       - name: Build and run Maven tests
         run: ./mvnw -B --no-transfer-progress verify
+      - name: Cross-institution access evidence
+        if: always()
+        run: |
+          report=sigec-backend/target/surefire-reports/com.sigec.database.CrossInstitutionAccessTest.txt
+          if [ -f "$report" ]; then
+            cat "$report" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "CrossInstitutionAccessTest: no report" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
 
   frontend:
     name: frontend
