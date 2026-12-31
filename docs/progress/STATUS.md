@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-011 — Outbox et SMTP
+
+- Date : 2026-12-31
+- Branche : `feat/SIG-011-outbox-smtp`, basée sur le commit local SIG-010 `d89dd92` ; aucun push
+- Ticket / statut : SIG-011 / REVIEW (implémentation et tests locaux terminés ; revue humaine et CI encore requises par la Definition of Done du document 14)
+- Dépendance : SIG-010 disponible localement
+- Fichiers modifiés : migration V005, `SmtpOutboxWriter`, `SmtpOutboxDispatcher`, `MailpitSmtpGateway`, erreur HTTP et tests, `docs/notification/README.md`, documentation DB/contrats et ce journal ; tests antérieurs ciblés sur V004
+- Décisions : `notify.outbox` porte l'institution, le destinataire de test, le message et l'état SMTP ; rôle worker NOLOGIN séparé du runtime bancaire, audit worker limité aux objets SMTP de leur institution ; insertion dans la transaction mutation/audit/idempotence ; `FOR UPDATE SKIP LOCKED`, bail à jeton, compteur et retry borné ; chaque changement d'état worker est audité atomiquement ; `ACCEPTED_SMTP` distinct de livraison réelle ; `ALERT` et horodatage durables après échec terminal. Seules les adresses `example.test` et Mailpit ou boucle locale sont autorisées par le code SMTP
+- Commandes et résultats : `mvn -o verify` avec JDK 21, Maven 3.9.12, Docker Desktop, PostgreSQL 18.7 et Mailpit v1.27.5 : BUILD SUCCESS, 17 tests, zéro échec ; test ciblé `SmtpOutboxIntegrationTest` relancé après ajout de l'audit worker, BUILD SUCCESS. V005 appliquée et validée sur V004 contenant déjà un dossier et une ancienne ligne d'outbox sans périmètre ; cette ligne reste conservée et n'est pas envoyée ; insertion runtime sans destinataire refusée ; panne d'insertion outbox annule mutation, audit et clé ; panne d'audit worker annule la prise de bail ; panne SMTP après commit laisse la décision, puis reprise vers Mailpit confirmée par son API ; deux workers ne réclament pas simultanément la même ligne ; deux échecs conduisent à `ALERT` sans troisième essai ; HTTP 503 générique vérifié
+- Tests non exécutés : revue humaine, CI distante, recette E2E T15, routage réel des destinataires et modèles réglementaires, reprise manuelle auditée, planification du worker dans l'application et supervision active des alertes
+- Limites : l'alerte est durable en base mais son branchement à la supervision reste à faire ; un crash après acceptation SMTP peut produire un doublon de courriel avec le même `Message-ID`, sans rejouer la commande métier. Les futurs adaptateurs doivent fournir uniquement des contenus minimaux et des destinataires habilités ; aucune route métier n'est ouverte
+- Prochaine action : revue et CI de SIG-011, puis SIG-012 (shell Angular) selon le backlog ; aucun push sans accord
+
 ## SIG-010 — Audit transactionnel
 
 - Date : 2026-12-31

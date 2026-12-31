@@ -59,7 +59,7 @@ class IdempotentCommandRunnerTest {
             }
 
             Flyway flyway = Flyway.configure().dataSource(database.getJdbcUrl(), database.getUsername(),
-                    database.getPassword()).load();
+                    database.getPassword()).target("004").load();
             assertEquals(1, flyway.migrate().migrationsExecuted);
             flyway.validate();
 

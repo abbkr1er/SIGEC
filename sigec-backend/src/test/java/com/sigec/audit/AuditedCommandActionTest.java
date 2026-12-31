@@ -35,7 +35,7 @@ class AuditedCommandActionTest {
                 .withPassword(UUID.randomUUID().toString())) {
             database.start();
             Flyway flyway = Flyway.configure().dataSource(database.getJdbcUrl(), database.getUsername(),
-                    database.getPassword()).load();
+                    database.getPassword()).target("004").load();
             assertEquals(4, flyway.migrate().migrationsExecuted);
             flyway.validate();
 

@@ -1,6 +1,7 @@
 package com.sigec.bootstrap;
 
 import com.sigec.audit.AuditUnavailableException;
+import com.sigec.notification.OutboxUnavailableException;
 import com.sigec.shared.InvalidDecimalException;
 import com.sigec.shared.InvalidPageException;
 import com.sigec.shared.IdempotencyConflictException;
@@ -52,6 +53,12 @@ public class ApiProblemHandler {
     @ExceptionHandler(AuditUnavailableException.class)
     public ResponseEntity<ProblemDetail> auditUnavailable(HttpServletRequest request) {
         return problem(request, HttpStatus.SERVICE_UNAVAILABLE, "AUDIT_UNAVAILABLE", "Audit indisponible",
+                "La commande n'a pas été enregistrée.");
+    }
+
+    @ExceptionHandler(OutboxUnavailableException.class)
+    public ResponseEntity<ProblemDetail> outboxUnavailable(HttpServletRequest request) {
+        return problem(request, HttpStatus.SERVICE_UNAVAILABLE, "OUTBOX_UNAVAILABLE", "Notification indisponible",
                 "La commande n'a pas été enregistrée.");
     }
 

@@ -1,6 +1,7 @@
 package com.sigec.bootstrap;
 
 import com.sigec.audit.AuditUnavailableException;
+import com.sigec.notification.OutboxUnavailableException;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -107,8 +108,21 @@ class ApiContractHttpTest {
                 .andExpect(jsonPath("$.detail").value("La commande n'a pas été enregistrée."));
     }
 
+    @Test
+    void outboxFailureDoesNotExposeSqlDetails() throws Exception {
+        mvc.perform(post("/api/v1/contract-probe/outbox-failure"))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.code").value("OUTBOX_UNAVAILABLE"))
+                .andExpect(jsonPath("$.detail").value("La commande n'a pas été enregistrée."));
+    }
+
     @RestController
     static class ContractProbe {
+        @PostMapping("/api/v1/contract-probe/outbox-failure")
+        void outboxFailure() {
+            throw new OutboxUnavailableException(new SQLException("private database detail"));
+        }
+
         @PostMapping("/api/v1/contract-probe/audit-failure")
         void auditFailure() {
             throw new AuditUnavailableException(new SQLException("private database detail"));

@@ -10,3 +10,5 @@ Les composants communs du backend suivent le document 08 et ADR-0002 :
 Les contrôleurs métiers futurs doivent utiliser ces composants à l'entrée et à la sortie. Les routes `contract-probe` n'existent que dans les tests ; ce ticket n'ouvre aucune API métier. Les règles de devise, d'arrondi versionné, d'autorisation et de persistance seront intégrées par leurs tickets dédiés.
 
 SIG-010 ajoute l'erreur `503 AUDIT_UNAVAILABLE` lorsque l'écriture de l'audit obligatoire échoue. Le détail SQL n'est jamais renvoyé au client ; la transaction est annulée avant la réponse. La route de test correspondante reste réservée aux tests.
+
+SIG-011 applique le même principe à l'outbox obligatoire : `503 OUTBOX_UNAVAILABLE` et rollback intégral. Le résultat SMTP ultérieur ne modifie pas la réponse de la commande métier.
