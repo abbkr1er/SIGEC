@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-009 — Transactions et concurrence
+
+- Date : 2026-12-30
+- Branche : `feat/SIG-009-transactions`, basée sur le commit local SIG-008 `8c2e2f9` ; aucun push
+- Ticket / statut : SIG-009 / REVIEW (implémentation et tests locaux terminés ; revue humaine et CI encore requises par la Definition of Done du document 14)
+- Dépendance : SIG-007 et isolation SIG-008 disponibles localement
+- Fichiers modifiés : migration V004, `IdempotentCommandRunner`, exceptions et mapping HTTP 409/412, tests de concurrence et contrat, `sigec-database/README.md`, ce journal
+- Décisions : clé unique par client authentifié, institution vérifiée, méthode, cible et clé de requête ; empreinte SHA-256 de la méthode, cible et du corps canonique ; réservation, mutation et résultat dans une transaction ; contrôle des droits avant réservation et avant rejeu ; résultat persistant avec statut, JSON, `Location` et `ETag` ; version optimiste via mise à jour conditionnelle sur `lock_version`. Une réservation inachevée ne peut pas être validée ; un résultat validé ne peut pas être modifié
+- Commandes et résultats : Maven 3.9.12, JDK 21, dépôt local hors ligne et Docker Desktop : `mvn -o verify` BUILD SUCCESS, 13 tests, zéro échec ; test ciblé relancé après assertion supplémentaire de refus d'autorisation sur rejeu, BUILD SUCCESS. Testcontainers PostgreSQL 18.7 : V001–V003 appliquées, données fictives insérées, V004 appliquée sur cette base existante et `flyway validate` réussi ; deux commandes simultanées avec la même clé donnent un seul changement de version et un seul audit, même résultat avec `Location`/`ETag` ; conflit de contenu, version périmée, rollback sur erreur d'audit, refus de validation d'une réservation incomplète et immutabilité du résultat vérifiés ; erreurs HTTP 409/412 vérifiées
+- Tests non exécutés : revue humaine, CI distante, routes métier réelles avec OIDC/If-Match, outbox et SMTP, E2E et horizon de conservation des clés
+- Limites : le test utilise une autorisation synthétique ; l'adaptateur futur devra vérifier identité, droits et institution côté serveur, exiger `Idempotency-Key` et `If-Match`, canoniser le corps JSON et écrire audit/outbox sur la connexion de commande. Aucune route métier n'est ouverte et aucune règle de conservation des clés n'est encore définie
+- Prochaine action : revue et CI de SIG-009, puis SIG-010 (audit transactionnel) ; conserver les commits locaux sans push tant que non autorisé
+
 ## SIG-008 — Isolation physique
 
 - Date : 2026-12-30

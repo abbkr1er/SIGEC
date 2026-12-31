@@ -8,7 +8,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.sigec.shared.DecimalValues;
+import com.sigec.shared.IdempotencyConflictException;
 import com.sigec.shared.PageQuery;
+import com.sigec.shared.StaleVersionException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import java.util.Map;
@@ -85,8 +87,28 @@ class ApiContractHttpTest {
                 .andExpect(jsonPath("$.code").value("INVALID_REQUEST"));
     }
 
+    @Test
+    void concurrencyErrorsUseStableHttpProblems() throws Exception {
+        mvc.perform(post("/api/v1/contract-probe/conflict"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("IDEMPOTENCY_CONFLICT"));
+        mvc.perform(post("/api/v1/contract-probe/stale"))
+                .andExpect(status().isPreconditionFailed())
+                .andExpect(jsonPath("$.code").value("STALE_VERSION"));
+    }
+
     @RestController
     static class ContractProbe {
+        @PostMapping("/api/v1/contract-probe/conflict")
+        void conflict() {
+            throw new IdempotencyConflictException();
+        }
+
+        @PostMapping("/api/v1/contract-probe/stale")
+        void stale() {
+            throw new StaleVersionException();
+        }
+
         @GetMapping("/api/v1/contract-probe/page")
         Map<String, Object> page(@RequestParam(defaultValue = "0") int page,
                 @RequestParam(defaultValue = "20") int size) {

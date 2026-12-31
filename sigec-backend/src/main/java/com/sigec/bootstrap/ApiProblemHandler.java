@@ -2,6 +2,8 @@ package com.sigec.bootstrap;
 
 import com.sigec.shared.InvalidDecimalException;
 import com.sigec.shared.InvalidPageException;
+import com.sigec.shared.IdempotencyConflictException;
+import com.sigec.shared.StaleVersionException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import java.net.URI;
@@ -22,23 +24,37 @@ public class ApiProblemHandler {
 
     @ExceptionHandler(InvalidDecimalException.class)
     public ResponseEntity<ProblemDetail> invalidDecimal(HttpServletRequest request) {
-        return problem(request, "INVALID_DECIMAL", "Décimal invalide", "Valeur décimale hors contrat.");
+        return problem(request, HttpStatus.BAD_REQUEST, "INVALID_DECIMAL", "Décimal invalide",
+                "Valeur décimale hors contrat.");
     }
 
     @ExceptionHandler({MethodArgumentNotValidException.class, ConstraintViolationException.class,
             HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class,
             InvalidPageException.class})
     public ResponseEntity<ProblemDetail> invalidRequest(HttpServletRequest request) {
-        return problem(request, "INVALID_REQUEST", "Requête invalide", "La requête ne respecte pas le contrat.");
+        return problem(request, HttpStatus.BAD_REQUEST, "INVALID_REQUEST", "Requête invalide",
+                "La requête ne respecte pas le contrat.");
     }
 
-    private ResponseEntity<ProblemDetail> problem(HttpServletRequest request, String code,
-            String title, String detail) {
-        ProblemDetail body = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, detail);
+    @ExceptionHandler(IdempotencyConflictException.class)
+    public ResponseEntity<ProblemDetail> idempotencyConflict(HttpServletRequest request) {
+        return problem(request, HttpStatus.CONFLICT, "IDEMPOTENCY_CONFLICT", "Clé déjà utilisée",
+                "Cette clé correspond à une autre requête.");
+    }
+
+    @ExceptionHandler(StaleVersionException.class)
+    public ResponseEntity<ProblemDetail> staleVersion(HttpServletRequest request) {
+        return problem(request, HttpStatus.PRECONDITION_FAILED, "STALE_VERSION", "Version obsolète",
+                "La ressource a été modifiée depuis sa lecture.");
+    }
+
+    private ResponseEntity<ProblemDetail> problem(HttpServletRequest request, HttpStatus status,
+            String code, String title, String detail) {
+        ProblemDetail body = ProblemDetail.forStatusAndDetail(status, detail);
         body.setTitle(title);
         body.setInstance(URI.create(request.getRequestURI()));
         body.setProperty("code", code);
         body.setProperty("correlationId", request.getAttribute(CorrelationIdFilter.ATTRIBUTE));
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).contentType(PROBLEM_JSON).body(body);
+        return ResponseEntity.status(status).contentType(PROBLEM_JSON).body(body);
     }
 }

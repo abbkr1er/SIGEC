@@ -23,7 +23,7 @@ class InstitutionIsolationTest {
                 .withPassword(UUID.randomUUID().toString())) {
             database.start();
             Flyway flyway = Flyway.configure().dataSource(database.getJdbcUrl(), database.getUsername(),
-                    database.getPassword()).load();
+                    database.getPassword()).target("003").load();
             assertEquals(3, flyway.migrate().migrationsExecuted);
             flyway.validate();
 
