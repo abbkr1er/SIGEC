@@ -24,6 +24,7 @@ export type SectionId =
 
 /** Filled only by a future trusted session and capabilities adapter. */
 export interface ShellSession {
+  readonly personId: string;
   readonly profile: WorkspaceProfile;
   readonly institution: string;
   readonly country: string;

@@ -12,3 +12,5 @@ Les contrôleurs métiers futurs doivent utiliser ces composants à l'entrée et
 SIG-010 ajoute l'erreur `503 AUDIT_UNAVAILABLE` lorsque l'écriture de l'audit obligatoire échoue. Le détail SQL n'est jamais renvoyé au client ; la transaction est annulée avant la réponse. La route de test correspondante reste réservée aux tests.
 
 SIG-011 applique le même principe à l'outbox obligatoire : `503 OUTBOX_UNAVAILABLE` et rollback intégral. Le résultat SMTP ultérieur ne modifie pas la réponse de la commande métier.
+
+SIG-014 ajoute `GET /api/v1/me/capabilities` décrit dans `identity.openapi.yaml`. Un Bearer JWT valide ne suffit pas : le serveur relit la personne, le compte, les rôles, les permissions, leurs dates et le périmètre actif à chaque requête API. Sans lecteur IAM configuré ou en cas de révocation, l'accès est refusé. La réponse `200` n'est pas mise en cache et n'expose que l'identifiant stable de personne, le profil affiché, le périmètre et les sections explicitement ouvertes.

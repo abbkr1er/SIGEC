@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-014 — Identité et permissions
+
+- Date : 2026-12-31
+- Branche : `feat/SIG-014-identite-permissions`, basée sur le commit local SIG-013 `666db86` ; aucun push
+- Ticket / statut : SIG-014 / REVIEW (implémentation et tests locaux terminés ; revue humaine et CI distante encore requises par la Definition of Done du document 14)
+- Dépendances : SIG-008 et SIG-013 disponibles localement
+- Fichiers modifiés : migration V006, lecteur IAM et contrôleur de capacités, contrôle JWT/API, raccordement du shell Angular et proxy de développement, tests PostgreSQL/HTTP, contrat OpenAPI, documentation et ce journal ; test SMTP existant ciblé sur V005
+- Décisions : `person_id` stable distinct des comptes OIDC ; aucun rôle ou périmètre tiré du JWT ou d'un en-tête client. Chaque requête `/api/**` relit les statuts et dates du compte, de la personne, du rôle, de l'habilitation et des permissions dans PostgreSQL ; aucun lecteur IAM configuré signifie refus. V006 crée un rôle de lecture IAM distinct du runtime bancaire, sans compte de connexion ni secret versionné. Périmètres `INSTITUTION` et `COUNTRY` seulement ; plusieurs périmètres actifs sont refusés jusqu'à une sélection sûre. Les permissions `OPEN` sur `ui.section.*` alimentent le shell, tandis que les futurs endpoints métier devront vérifier chaque objet via `permitsInstitution` et RLS.
+- Commandes et résultats : V005 puis V006 appliquées et validées sur PostgreSQL 18.7 jetable ; `mvn -o -q verify` avec JDK 21, Maven 3.9.12 et Docker Desktop : code 0, 20 tests, zéro échec. Tests ciblés : deux comptes liés à une même personne, banque voisine du même pays refusée, portée pays limitée aux institutions actives de ce pays, compte/personne/rôle/habilitation/permission révoqués refusés, multi-périmètre refusé, lecteur IAM sans écriture et runtime bancaire sans lecture IAM ; HTTP avec JWT signé et capacités sans cache, révocation appliquée à la requête suivante. Node 24.24.0 : 6 tests frontend réussis et build Angular code 0 ; contrat `identity.openapi.yaml` chargé par SnakeYAML 2.7 ; `git diff --check` code 0. Un premier `verify` a échoué parce que le test SIG-011 comptait V006 en plus de V005 ; sa cible a été bornée à V005 et la suite complète a ensuite réussi.
+- Tests non exécutés : revue humaine, CI distante, connexion interactive Keycloak/MFA avec comptes provisionnés, parcours navigateur complet, T01 sur listes/identifiants métier, export et documents, test de charge et sélection de plusieurs périmètres.
+- Limites : aucun compte IAM de démonstration ni login PostgreSQL de lecture n'est créé dans Git ; le backend attend une connexion IAM en lecture seule fournie hors dépôt. Les portées régionales multi-pays et mandats nécessitent un modèle explicite. Le shell n'affiche des sections qu'après provisionnement réel ; aucune route métier n'est ouverte. Les contrôles d'objet des futurs endpoints sont à intégrer et à tester dans SIG-016.
+- Prochaine action : revue et CI de SIG-014, puis SIG-015 (séparation des tâches) et SIG-016 (accès croisé) ; aucun push sans accord. Une nouvelle session de conversation n'est pas nécessaire.
+
 ## SIG-013 — Keycloak OIDC
 
 - Date : 2026-12-31

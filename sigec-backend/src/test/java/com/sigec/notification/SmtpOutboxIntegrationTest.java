@@ -84,7 +84,7 @@ class SmtpOutboxIntegrationTest {
                         + "','{}'::jsonb,'LEASED',now(),0)");
             }
             Flyway flyway = Flyway.configure().dataSource(database.getJdbcUrl(), database.getUsername(),
-                    database.getPassword()).load();
+                    database.getPassword()).target("005").load();
             assertEquals(1, flyway.migrate().migrationsExecuted);
             flyway.validate();
             try (Connection owner = owner(database); Statement sql = owner.createStatement()) {
