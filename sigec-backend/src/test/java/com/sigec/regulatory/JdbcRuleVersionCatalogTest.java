@@ -59,7 +59,7 @@ class JdbcRuleVersionCatalogTest {
                 UUID first = version(sql, rule, 1);
 
                 Flyway current = Flyway.configure().dataSource(database.getJdbcUrl(), database.getUsername(),
-                        database.getPassword()).load();
+                        database.getPassword()).target("009").load();
                 assertThat(current.migrate().migrationsExecuted).isEqualTo(1);
                 current.validate();
 

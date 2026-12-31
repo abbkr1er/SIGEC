@@ -1,5 +1,18 @@
 # État de développement SIGEC
 
+## SIG-021 — Cycle Maker-Checker réglementaire
+
+- Date : 2026-12-31
+- Branche : `feat/SIG-021-cycle-maker-checker`, basée sur le commit local SIG-020 `5af2786` ; aucun push
+- Ticket / statut : SIG-021 / REVIEW (noyau transactionnel et protections SQL testés ; API, scheduler durable, politique de destinataires, T14/T15 et CI encore requis)
+- Dépendances : SIG-010, SIG-015, SIG-019 et SIG-020 disponibles localement
+- Fichiers modifiés : V010, `RegulatoryChangeService`, `RegulatoryFingerprint`, test PostgreSQL du cycle, test SIG-020 borné à V009, documentation réglementaire, README base et ce journal
+- Décisions : le service opère sur une demande brouillon déjà créée ; soumission fige l'empreinte calculée aussi en base et exige une simulation correspondante ; Maker et Checker sont distincts par `person_id` sous verrou ; approbation/rejet motivés ; activation au fuseau explicite et unique ; portée et conflit contrôlés ; audit avant/après et outbox obligatoires dans chaque transaction ; rôle SQL réglementaire séparé
+- Commandes et résultats : test SIG-021 ciblé avec JDK 21, Maven 3.9.12, dépôt hors ligne et PostgreSQL 18.7 jetable : code 0, un test intégrant les transitions, rôles limités, deux approbations concurrentes, refus d'auto-approbation, immutabilité, rejet, idempotence et rollback d'outbox ; V001–V009 puis V010 appliquées et validées. `mvn -o -q verify` : code 0, 36 tests normaux, zéro échec. Après restriction de la date de publication juridique à la date connue et de la visibilité de l'activation, test SIG-021 ciblé relancé : code 0, un test réussi ; `git diff --check` : code 0
+- Tests non exécutés : T14/T15 de bout en bout, SMTP réel, retrait/suspension, création de brouillon et simulation par API, scheduler durable, révocation IAM concurrente, CI distante et revue humaine
+- Limites : aucune route d'administration n'est ouverte ; `sigec_regulatory_service` reste NOLOGIN sans compte de connexion. Les destinataires sont fournis par une interface serveur qui doit être reliée à SIG-022 avant mise en service. Le retrait d'une version active reste bloqué. Les anciennes versions sans fuseau d'effet explicite ne peuvent pas être soumises. Les habilitations IAM sont lues sur une connexion dédiée avant la transaction et devront être coordonnées avec elle à l'intégration
+- Prochaine action : revue et CI de SIG-021, puis SIG-022 pour simulation, destinataires et notifications. Aucun push sans accord. Une nouvelle session de conversation n'est pas nécessaire
+
 ## SIG-020 — Résolution temporelle
 
 - Date : 2026-12-31
